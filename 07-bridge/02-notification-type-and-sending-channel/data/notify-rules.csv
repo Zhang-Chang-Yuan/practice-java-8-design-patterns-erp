@@ -1,0 +1,6 @@
+# notification,channel
+ApprovalTodoNotification,EMAIL
+ApprovalTodoNotification,SMS
+StockAlertNotification,SMS
+StockAlertNotification,WECOM
+ReconDiffNotification,EMAIL

@@ -1,0 +1,11 @@
+role,field,maskType,maskRule
+SALES,amount,MASK,money
+SALES,phone,MASK,phone
+SALES,cost,HIDE,
+SALES,customer,VISIBLE,
+SALES,salesman,VISIBLE,
+FINANCE,amount,VISIBLE,
+FINANCE,phone,MASK,phone
+FINANCE,cost,VISIBLE,
+FINANCE,customer,VISIBLE,
+FINANCE,salesman,VISIBLE

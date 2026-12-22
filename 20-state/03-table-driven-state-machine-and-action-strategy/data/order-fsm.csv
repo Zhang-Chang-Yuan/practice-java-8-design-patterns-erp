@@ -1,0 +1,8 @@
+# from,event,to,guard,action
+PENDING_PAY,cancel,CANCELLED,,releaseStock
+PENDING_PAY,pay,PAID,,notify
+PAID,cancel,CANCELLED,notShipped,refund
+PAID,ship,SHIPPED,,notify
+SHIPPED,complete,COMPLETED,,notify
+SHIPPED,cancel,CANCELLED,never,
+COMPLETED,close,CLOSED,,
