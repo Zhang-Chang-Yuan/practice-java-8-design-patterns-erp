@@ -1,0 +1,10 @@
+# 编译产物
+target/
+out/
+*.class
+
+# IDE 配置
+.idea/
+*.iml
+.vscode/
+.DS_Store
