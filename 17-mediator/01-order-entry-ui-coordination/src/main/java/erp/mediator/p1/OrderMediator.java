@@ -1,9 +1,6 @@
 package erp.mediator.p1;
 
-/**
- * 中介者接口
- */
+/** 中介者接口：同事只依赖此接口，不互相引用。 */
 public interface OrderMediator {
-    /** TODO: 同事状态变化时通知中介者 */
     void notify(Colleague sender, String event, Object data);
 }

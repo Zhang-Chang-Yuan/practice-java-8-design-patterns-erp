@@ -1,37 +1,37 @@
 package erp.mediator.p2;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/**
- * 出库结果
- */
+/** 出库结果。 */
 public class ShipmentResult {
     private final boolean success;
     private final String message;
     private final List<String> steps = new ArrayList<String>();
 
     public ShipmentResult(boolean success, String message) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        this.success = success;
+        this.message = message == null ? "" : message;
     }
 
     public void addStep(String step) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (step == null || step.trim().isEmpty()) {
+            throw new IllegalArgumentException("step 不能为空");
+        }
+        steps.add(step);
     }
 
-    public boolean isSuccess() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public boolean isSuccess() { return success; }
+    public String getMessage() { return message; }
+
+    public List<String> getSteps() {
+        return Collections.unmodifiableList(steps);
     }
 
-    public String getMessage() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
+    @Override
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "ShipmentResult{success=" + success + ", message='" + message
+                + "', steps=" + steps + "}";
     }
 }

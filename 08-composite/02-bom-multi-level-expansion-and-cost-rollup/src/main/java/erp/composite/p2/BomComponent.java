@@ -1,23 +1,22 @@
 package erp.composite.p2;
 
-import java.util.*;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.List;
 
-/**
- * BOM 组件（采购件与自制件的统一接口）
- */
+/** BOM 组件（采购件与自制件的统一接口）。 */
 public abstract class BomComponent {
-    /** TODO: 物料编码 */
     public abstract String code();
 
-    /** TODO: 单位成本 */
     public abstract BigDecimal unitCost();
 
+    /** 默认总成本 = 单位成本 * 数量，四舍五入保留 2 位。 */
     public BigDecimal totalCost(BigDecimal qty) {
-        // TODO: 默认实现 = unitCost × qty，保留 2 位
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (qty == null || qty.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("qty 不能为空且不能为负数");
+        }
+        return unitCost().multiply(qty).setScale(2, RoundingMode.HALF_UP);
     }
 
-    /** TODO: 展开清单 */
     public abstract void explode(int level, BigDecimal parentQty, List<String> out);
 }

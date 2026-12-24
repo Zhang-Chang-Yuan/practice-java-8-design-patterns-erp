@@ -1,21 +1,16 @@
 package erp.bridge.p3;
 
-/**
- * 针式打印机
- */
+/** 针式打印机：只支持 A4_MULTI 三联纸。 */
 public class DotMatrixPrinter implements Printer {
     public boolean support(String paperType) {
-        // TODO: 只支持 A4_MULTI
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return PaperType.A4_MULTI.equals(paperType);
     }
 
     public void print(String content) {
-        // TODO: 打印 [DOT-MATRIX] 前缀
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        System.out.println("[DOT-MATRIX] " + content);
     }
 
     public String name() {
-        // TODO: 返回 针式打印机
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "针式打印机";
     }
 }

@@ -1,30 +1,30 @@
 package erp.chain.p2;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/**
- * 校验结果
- */
+/** 校验结果。 */
 public class ValidationResult {
     private final List<String> errors = new ArrayList<String>();
 
     public void addError(String msg) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (msg == null || msg.trim().isEmpty()) {
+            throw new IllegalArgumentException("错误信息不能为空");
+        }
+        errors.add(msg);
     }
 
     public boolean isValid() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return errors.isEmpty();
     }
 
     public List<String> getErrors() {
-        // TODO: 只读视图
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return Collections.unmodifiableList(errors);
     }
 
+    @Override
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "ValidationResult{valid=" + isValid() + ", errors=" + errors + "}";
     }
 }

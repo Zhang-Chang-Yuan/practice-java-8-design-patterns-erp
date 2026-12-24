@@ -1,11 +1,12 @@
 package erp.facade.p1;
 
-/**
- * 下单异常
- */
+/** 下单门面统一异常。 */
 public class PlaceOrderException extends RuntimeException {
     public PlaceOrderException(String message, Throwable cause) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        super(message, cause);
+    }
+
+    public PlaceOrderException(String message) {
+        super(message);
     }
 }

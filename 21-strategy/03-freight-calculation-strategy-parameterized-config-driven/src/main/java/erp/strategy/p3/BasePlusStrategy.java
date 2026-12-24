@@ -1,26 +1,39 @@
 package erp.strategy.p3;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
-/**
- * 首重 + 续重
- */
+/** 首重 + 续重：1kg 内 firstFee，之后每 0.5kg 加 continuedFee（向上取整）。 */
 public class BasePlusStrategy implements FreightStrategy {
+    private static final BigDecimal HALF_KG = new BigDecimal("0.5");
+
     private final BigDecimal firstFee;
     private final BigDecimal continuedFee;
 
     public BasePlusStrategy(BigDecimal firstFee, BigDecimal continuedFee) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (firstFee == null || continuedFee == null
+                || firstFee.compareTo(BigDecimal.ZERO) < 0
+                || continuedFee.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("firstFee/continuedFee 不能为空且不能为负");
+        }
+        this.firstFee = firstFee;
+        this.continuedFee = continuedFee;
     }
 
     public BigDecimal calc(FreightContext ctx) {
-        // TODO: 首重 1kg 内 firstFee，之后每 0.5kg 加 continuedFee
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (ctx == null) {
+            throw new IllegalArgumentException("ctx 不能为空");
+        }
+        BigDecimal weight = ctx.getWeightKg();
+        if (weight.compareTo(BigDecimal.ONE) <= 0) {
+            return firstFee.setScale(2, RoundingMode.HALF_UP);
+        }
+        BigDecimal excess = weight.subtract(BigDecimal.ONE);
+        BigDecimal steps = excess.divide(HALF_KG, 0, RoundingMode.UP);
+        return firstFee.add(steps.multiply(continuedFee)).setScale(2, RoundingMode.HALF_UP);
     }
 
     public String code() {
-        // TODO: 返回 BASE_PLUS
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "BASE_PLUS";
     }
 }

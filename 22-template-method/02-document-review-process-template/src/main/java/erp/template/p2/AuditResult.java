@@ -1,8 +1,6 @@
 package erp.template.p2;
 
-/**
- * 审核结果
- */
+/** 审核结果。 */
 public class AuditResult {
     private boolean success = true;
     private String failedStep;
@@ -11,32 +9,39 @@ public class AuditResult {
     private String flowNo;
 
     public static AuditResult ok(String flowNo) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        AuditResult result = new AuditResult();
+        result.success = true;
+        result.flowNo = flowNo;
+        result.message = "审核成功";
+        return result;
     }
 
     public static AuditResult fail(String step, String message) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        AuditResult result = new AuditResult();
+        result.success = false;
+        result.failedStep = step;
+        result.message = message == null ? "" : message;
+        return result;
     }
 
-    public boolean isSuccess() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public String getFailedStep() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public boolean isSuccess() { return success; }
+    public String getFailedStep() { return failedStep; }
+    public String getMessage() { return message; }
+    public long getCostMs() { return costMs; }
+    public String getFlowNo() { return flowNo; }
 
     public void setCostMs(long ms) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        this.costMs = ms;
     }
 
+    public void setFlowNo(String flowNo) {
+        this.flowNo = flowNo;
+    }
+
+    @Override
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "AuditResult{success=" + success + ", failedStep='" + failedStep
+                + "', message='" + message + "', costMs=" + costMs
+                + ", flowNo='" + flowNo + "'}";
     }
 }

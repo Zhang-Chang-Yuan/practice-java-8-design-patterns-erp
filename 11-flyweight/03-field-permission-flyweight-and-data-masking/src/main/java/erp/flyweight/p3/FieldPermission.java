@@ -1,8 +1,8 @@
 package erp.flyweight.p3;
 
-/**
- * 字段权限享元（不可变）
- */
+import java.util.Locale;
+
+/** 字段权限享元（不可变内在状态）。 */
 public final class FieldPermission {
     public static final String VISIBLE = "VISIBLE";
     public static final String MASK = "MASK";
@@ -12,27 +12,29 @@ public final class FieldPermission {
     private final String maskRule;
 
     public FieldPermission(String fieldName, String maskType, String maskRule) {
-        // TODO: 校验 maskType 合法性
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (fieldName == null || fieldName.trim().isEmpty()) {
+            throw new IllegalArgumentException("fieldName 不能为空");
+        }
+        if (maskType == null) {
+            throw new IllegalArgumentException("maskType 不能为空");
+        }
+        String normalizedType = maskType.trim().toUpperCase(Locale.ROOT);
+        if (!VISIBLE.equals(normalizedType) && !MASK.equals(normalizedType)
+                && !HIDE.equals(normalizedType)) {
+            throw new IllegalArgumentException("非法 maskType: " + maskType);
+        }
+        this.fieldName = fieldName.trim();
+        this.maskType = normalizedType;
+        this.maskRule = maskRule == null ? "" : maskRule.trim();
     }
 
-    public String getFieldName() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getFieldName() { return fieldName; }
+    public String getMaskType() { return maskType; }
+    public String getMaskRule() { return maskRule; }
 
-    public String getMaskType() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public String getMaskRule() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
+    @Override
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "FieldPermission{fieldName='" + fieldName + "', maskType='" + maskType
+                + "', maskRule='" + maskRule + "'}";
     }
 }

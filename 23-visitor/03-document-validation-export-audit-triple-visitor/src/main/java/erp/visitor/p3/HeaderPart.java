@@ -1,34 +1,24 @@
 package erp.visitor.p3;
 
-/**
- * 表头
- */
+/** 表头。 */
 public class HeaderPart implements DocumentPart {
     private final String docNo;
     private final String customer;
 
     public HeaderPart(String docNo, String customer) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        // 允许空单号进入元素，由 ValidationVisitor 负责校验
+        this.docNo = docNo == null ? "" : docNo.trim();
+        this.customer = customer == null ? "" : customer.trim();
     }
 
     public void accept(DocumentVisitor v) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        v.visit(this);
     }
 
     public String title() {
-        // TODO: 返回 表头
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "表头";
     }
 
-    public String getDocNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public String getCustomer() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getDocNo() { return docNo; }
+    public String getCustomer() { return customer; }
 }

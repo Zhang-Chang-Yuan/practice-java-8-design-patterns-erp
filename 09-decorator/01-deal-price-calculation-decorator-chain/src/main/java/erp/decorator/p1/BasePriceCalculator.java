@@ -1,18 +1,22 @@
 package erp.decorator.p1;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
-/**
- * 基础实现：原价汇总
- */
+/** 基础实现：按订单行汇总原价。 */
 public class BasePriceCalculator implements PriceCalculator {
     public BigDecimal calc(OrderContext ctx) {
-        // TODO: 汇总所有行金额
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (ctx == null) {
+            throw new IllegalArgumentException("OrderContext 不能为空");
+        }
+        BigDecimal total = BigDecimal.ZERO;
+        for (OrderLine line : ctx.getLines()) {
+            total = total.add(line.amount());
+        }
+        return total.setScale(2, RoundingMode.HALF_UP);
     }
 
     public String describe() {
-        // TODO: 返回 原价
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "原价";
     }
 }

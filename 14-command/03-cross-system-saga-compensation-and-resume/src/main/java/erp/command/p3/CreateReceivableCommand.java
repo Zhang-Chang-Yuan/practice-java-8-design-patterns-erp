@@ -1,21 +1,35 @@
 package erp.command.p3;
 
-/**
- * 生成应收（子系统 C）
- */
+/** 生成应收（子系统 C）。 */
 public class CreateReceivableCommand implements CompensableCommand {
+    private boolean executed;
+    private boolean compensated;
+    private int compensateCount;
+
     public String id() {
-        // TODO: 返回 STEP_CREATE_AR
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "STEP_CREATE_AR";
     }
 
     public void execute() {
-        // TODO: 打印生成应收单
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        executed = true;
+        compensated = false;
+        System.out.println("[C-应收] 生成应收单");
     }
 
     public void compensate() {
-        // TODO: 打印冲销应收单（幂等）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (compensated) {
+            System.out.println("[C-应收] 冲销幂等跳过");
+            return;
+        }
+        if (executed) {
+            compensateCount++;
+        }
+        executed = false;
+        compensated = true;
+        System.out.println("[C-应收] 冲销应收单");
+    }
+
+    public int getCompensateCount() {
+        return compensateCount;
     }
 }

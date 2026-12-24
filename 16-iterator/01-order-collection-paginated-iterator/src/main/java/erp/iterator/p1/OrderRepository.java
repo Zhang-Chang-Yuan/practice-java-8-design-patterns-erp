@@ -1,25 +1,27 @@
 package erp.iterator.p1;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * 订单仓储
- */
+/** 订单仓储（聚合对象）。 */
 public class OrderRepository {
     private final List<Order> orders = new ArrayList<Order>();
 
     public void add(Order order) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (order == null) {
+            throw new IllegalArgumentException("order 不能为空");
+        }
+        orders.add(order);
     }
 
     public int size() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return orders.size();
     }
 
     public PageIterator iterator(int pageSize) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (pageSize <= 0) {
+            throw new IllegalArgumentException("pageSize 必须大于 0，实际=" + pageSize);
+        }
+        return new PageIterator(orders, pageSize);
     }
 }

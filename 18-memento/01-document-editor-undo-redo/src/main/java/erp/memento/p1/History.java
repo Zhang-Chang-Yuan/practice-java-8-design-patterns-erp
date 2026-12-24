@@ -1,37 +1,65 @@
 package erp.memento.p1;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.Deque;
 
 /**
- * 历史（Caretaker）
+ * 历史（Caretaker）。save 保存“编辑后的当前状态”：先把前一个 current 推入 undo，
+ * 再清空 redo。undo/redo 返回应恢复到 Document 的快照（栈空返回 null）。
  */
 public class History {
     private final Deque<EditorMemento> undo = new ArrayDeque<EditorMemento>();
     private final Deque<EditorMemento> redo = new ArrayDeque<EditorMemento>();
+    private EditorMemento current;
     private static final int MAX = 20;
 
     public void save(EditorMemento m) {
-        // TODO: 压栈并清空 redo；超过 MAX 丢弃最旧
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (m == null) {
+            throw new IllegalArgumentException("memento 不能为空");
+        }
+        if (current != null) {
+            undo.push(current);
+            while (undo.size() > MAX) {
+                undo.removeLast(); // 超出容量丢弃最旧状态
+            }
+        }
+        redo.clear();
+        current = m;
     }
 
     public EditorMemento undo() {
-        // TODO: 栈空返回 null，否则弹出并把当前状态压入 redo
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (undo.isEmpty()) {
+            return null;
+        }
+        if (current != null) {
+            redo.push(current);
+            while (redo.size() > MAX) {
+                redo.removeLast();
+            }
+        }
+        current = undo.pop();
+        return current;
     }
 
     public EditorMemento redo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (redo.isEmpty()) {
+            return null;
+        }
+        if (current != null) {
+            undo.push(current);
+            while (undo.size() > MAX) {
+                undo.removeLast();
+            }
+        }
+        current = redo.pop();
+        return current;
     }
 
     public int undoSize() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return undo.size();
     }
 
     public int redoSize() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return redo.size();
     }
 }

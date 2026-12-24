@@ -1,18 +1,25 @@
 package erp.observer.p3;
 
-import java.util.*;
-
-/**
- * 优惠券监听器
- */
+/** 优惠券监听器。 */
 public class CouponListener implements EventListener {
+    private int couponCount;
+    private int callCount;
+
     public void onEvent(Object event) {
-        // TODO: 打印发券
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        callCount++;
+        if (!(event instanceof OrderPaidEvent)) {
+            return;
+        }
+        OrderPaidEvent paid = (OrderPaidEvent) event;
+        couponCount++;
+        System.out.println("[Coupon] 订单 " + paid.getOrderNo() + " 发放优惠券，累计="
+                + couponCount);
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "CouponListener";
     }
+
+    public int getCouponCount() { return couponCount; }
+    public int getCallCount() { return callCount; }
 }

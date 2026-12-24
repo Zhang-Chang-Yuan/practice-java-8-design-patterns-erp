@@ -1,23 +1,21 @@
 package erp.decorator.p2;
 
-/**
- * 装饰器基类
- */
+/** 导出装饰器基类。 */
 public abstract class AbstractExporterDecorator implements ReportExporter {
     protected final ReportExporter delegate;
 
     protected AbstractExporterDecorator(ReportExporter delegate) {
-        // TODO: 拒绝 null
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (delegate == null) {
+            throw new IllegalArgumentException("delegate 不能为空");
+        }
+        this.delegate = delegate;
     }
 
     public byte[] export(ReportData data) {
-        // TODO: 默认转发
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return delegate.export(data);
     }
 
     public String describe() {
-        // TODO: 默认转发
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return delegate.describe();
     }
 }

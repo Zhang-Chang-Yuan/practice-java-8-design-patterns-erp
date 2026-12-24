@@ -2,31 +2,34 @@ package erp.observer.p3;
 
 import java.math.BigDecimal;
 
-/**
- * 订单支付成功事件
- */
+/** 订单支付成功事件。 */
 public class OrderPaidEvent {
     private final String orderNo;
     private final BigDecimal amount;
     private final String customer;
 
     public OrderPaidEvent(String orderNo, BigDecimal amount, String customer) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (orderNo == null || orderNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("orderNo 不能为空");
+        }
+        if (amount == null) {
+            throw new IllegalArgumentException("amount 不能为空");
+        }
+        if (customer == null || customer.trim().isEmpty()) {
+            throw new IllegalArgumentException("customer 不能为空");
+        }
+        this.orderNo = orderNo.trim();
+        this.amount = amount;
+        this.customer = customer.trim();
     }
 
-    public String getOrderNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getOrderNo() { return orderNo; }
+    public BigDecimal getAmount() { return amount; }
+    public String getCustomer() { return customer; }
 
-    public BigDecimal getAmount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public String getCustomer() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    @Override
+    public String toString() {
+        return "OrderPaidEvent{orderNo='" + orderNo + "', amount=" + amount.toPlainString()
+                + ", customer='" + customer + "'}";
     }
 }

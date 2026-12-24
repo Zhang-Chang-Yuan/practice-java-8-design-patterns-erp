@@ -1,33 +1,56 @@
 package erp.facade.p3;
 
-import java.util.*;
-import java.time.*;
+import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/**
- * 对账报告
- */
+/** 对账报告。 */
 public class ReconciliationReport {
-    private String supplier;
-    private YearMonth period;
+    private final String supplier;
+    private final YearMonth period;
     private final List<DiffItem> diffs = new ArrayList<DiffItem>();
 
+    public ReconciliationReport(String supplier, YearMonth period) {
+        if (supplier == null || supplier.trim().isEmpty()) {
+            throw new IllegalArgumentException("supplier 不能为空");
+        }
+        if (period == null) {
+            throw new IllegalArgumentException("period 不能为空");
+        }
+        this.supplier = supplier.trim();
+        this.period = period;
+    }
+
     public void addDiff(DiffItem item) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (item == null) {
+            throw new IllegalArgumentException("DiffItem 不能为空");
+        }
+        diffs.add(item);
     }
 
     public List<DiffItem> getDiffs() {
-        // TODO: 只读视图
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return Collections.unmodifiableList(diffs);
     }
 
     public int countOf(String type) {
-        // TODO: 按类型统计
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        int count = 0;
+        for (DiffItem diff : diffs) {
+            if (diff.getType().equals(type)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     public String summary() {
-        // TODO: 三类差异各几条 + 合计
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "供应商=" + supplier + ", 账期=" + period
+                + ", 合计=" + diffs.size()
+                + " [AMOUNT_DIFF=" + countOf("AMOUNT_DIFF")
+                + ", MISSING_INVOICE=" + countOf("MISSING_INVOICE")
+                + ", MISSING_GRN=" + countOf("MISSING_GRN") + "]";
     }
+
+    public String getSupplier() { return supplier; }
+    public YearMonth getPeriod() { return period; }
 }

@@ -2,24 +2,29 @@ package erp.strategy.p1;
 
 import java.math.BigDecimal;
 
-/**
- * 计价引擎（Context）
- */
+/** 计价引擎（Context）：运行期可切换策略。 */
 public class PriceEngine {
     private DiscountStrategy strategy;
 
     public PriceEngine(DiscountStrategy strategy) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        setStrategy(strategy);
     }
 
     public void setStrategy(DiscountStrategy strategy) {
-        // TODO: 拒绝 null
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (strategy == null) {
+            throw new IllegalArgumentException("strategy 不能为空");
+        }
+        this.strategy = strategy;
     }
 
     public BigDecimal checkout(BigDecimal amount) {
-        // TODO: 委托策略
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("amount 不能为空且不能为负");
+        }
+        return strategy.apply(amount);
+    }
+
+    public DiscountStrategy getStrategy() {
+        return strategy;
     }
 }

@@ -1,30 +1,24 @@
 package erp.flyweight.p3;
 
-/**
- * 用户上下文（外在状态）
- */
+/** 用户上下文（外在状态，不存入享元）。 */
 public class UserContext {
     private final String userId;
     private final String role;
     private final String dept;
 
     public UserContext(String userId, String role, String dept) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (userId == null || userId.trim().isEmpty()) {
+            throw new IllegalArgumentException("userId 不能为空");
+        }
+        if (role == null || role.trim().isEmpty()) {
+            throw new IllegalArgumentException("role 不能为空");
+        }
+        this.userId = userId.trim();
+        this.role = role.trim().toUpperCase(java.util.Locale.ROOT);
+        this.dept = dept == null ? "" : dept.trim();
     }
 
-    public String getRole() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public String getUserId() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public String getDept() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getRole() { return role; }
+    public String getUserId() { return userId; }
+    public String getDept() { return dept; }
 }

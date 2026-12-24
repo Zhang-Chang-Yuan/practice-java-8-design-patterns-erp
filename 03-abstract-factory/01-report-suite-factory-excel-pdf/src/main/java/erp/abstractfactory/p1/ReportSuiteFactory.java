@@ -1,18 +1,15 @@
 package erp.abstractfactory.p1;
 
 /**
- * 报表套件工厂（一族）
+ * 报表套件抽象工厂：一次创建一族相互配套的表格、图表、样式。
  */
 public interface ReportSuiteFactory {
-    /** TODO: 创建表格 */
     Table createTable();
 
-    /** TODO: 创建图表 */
     Chart createChart();
 
-    /** TODO: 创建样式 */
     Style createStyle();
 
-    /** TODO: 套件名，如 EXCEL */
+    /** 套件名，如 EXCEL / PDF。 */
     String suiteName();
 }

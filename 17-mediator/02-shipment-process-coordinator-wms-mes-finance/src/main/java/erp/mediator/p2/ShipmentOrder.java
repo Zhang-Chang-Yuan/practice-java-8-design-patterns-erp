@@ -2,9 +2,7 @@ package erp.mediator.p2;
 
 import java.math.BigDecimal;
 
-/**
- * 出库单
- */
+/** 出库单。 */
 public class ShipmentOrder {
     private final String orderNo;
     private final String itemCode;
@@ -12,27 +10,32 @@ public class ShipmentOrder {
     private final BigDecimal amount;
 
     public ShipmentOrder(String orderNo, String itemCode, int qty, BigDecimal amount) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (orderNo == null || orderNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("orderNo 不能为空");
+        }
+        if (itemCode == null || itemCode.trim().isEmpty()) {
+            throw new IllegalArgumentException("itemCode 不能为空");
+        }
+        if (qty <= 0) {
+            throw new IllegalArgumentException("qty 必须大于 0");
+        }
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("amount 不能为空且不能为负");
+        }
+        this.orderNo = orderNo.trim();
+        this.itemCode = itemCode.trim();
+        this.qty = qty;
+        this.amount = amount;
     }
 
-    public String getOrderNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getOrderNo() { return orderNo; }
+    public String getItemCode() { return itemCode; }
+    public int getQty() { return qty; }
+    public BigDecimal getAmount() { return amount; }
 
-    public String getItemCode() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public int getQty() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getAmount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    @Override
+    public String toString() {
+        return orderNo + "[item=" + itemCode + ", qty=" + qty
+                + ", amount=" + amount.toPlainString() + "]";
     }
 }

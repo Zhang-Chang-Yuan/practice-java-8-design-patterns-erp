@@ -1,30 +1,33 @@
 package erp.command.p2;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * 宏命令（组合）
- */
+/** 宏命令：顺序执行，逆序撤销。 */
 public class MacroCommand implements Command {
     private final List<Command> commands = new ArrayList<Command>();
 
     public MacroCommand add(Command cmd) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (cmd == null) {
+            throw new IllegalArgumentException("cmd 不能为空");
+        }
+        commands.add(cmd);
+        return this;
     }
 
     public void execute() {
-        // TODO: 顺序执行
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        for (Command command : commands) {
+            command.execute();
+        }
     }
 
     public void undo() {
-        // TODO: 逆序撤销
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        for (int i = commands.size() - 1; i >= 0; i--) {
+            commands.get(i).undo();
+        }
     }
 
     public String description() {
-        // TODO: 返回 N 条命令
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "宏命令(" + commands.size() + " 条命令)";
     }
 }

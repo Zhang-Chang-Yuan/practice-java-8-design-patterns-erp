@@ -1,21 +1,19 @@
 package erp.observer.p2;
 
-/**
- * 告警观察者（带优先级与延迟）
- */
+/** 告警观察者：带优先级、延迟与支持条件。 */
 public interface StockObserver {
-    /** TODO: 数值越小越先发 */
+    /** 数值越小越先发。 */
     int priority();
 
-    /** TODO: 创建后多久才发 */
+    /** 告警创建后多久才允许发送。 */
     long delayMillis();
 
-    /** TODO: 是否关心该告警 */
+    /** 是否关心该告警。 */
     boolean supports(StockAlert a);
 
-    /** TODO: 通道名 */
+    /** 通道名。 */
     String channel();
 
-    /** TODO: 发送 */
+    /** 发送并标记已通知。 */
     void onLowStock(StockAlert a);
 }

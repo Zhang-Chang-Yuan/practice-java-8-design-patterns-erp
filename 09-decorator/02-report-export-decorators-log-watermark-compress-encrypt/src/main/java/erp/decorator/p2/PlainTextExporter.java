@@ -1,16 +1,28 @@
 package erp.decorator.p2;
 
-/**
- * 基础导出（纯文本）
- */
+import java.nio.charset.StandardCharsets;
+
+/** 基础导出：标题 + 每行逗号拼接，UTF-8 字节。 */
 public class PlainTextExporter implements ReportExporter {
     public byte[] export(ReportData data) {
-        // TODO: 标题 + 每行用逗号拼接，UTF-8
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (data == null) {
+            throw new IllegalArgumentException("ReportData 不能为空");
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(data.getTitle()).append('\n');
+        for (String[] row : data.getRows()) {
+            for (int i = 0; i < row.length; i++) {
+                if (i > 0) {
+                    sb.append(',');
+                }
+                sb.append(row[i] == null ? "" : row[i]);
+            }
+            sb.append('\n');
+        }
+        return sb.toString().getBytes(StandardCharsets.UTF_8);
     }
 
     public String describe() {
-        // TODO: 返回 Plain
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "Plain";
     }
 }

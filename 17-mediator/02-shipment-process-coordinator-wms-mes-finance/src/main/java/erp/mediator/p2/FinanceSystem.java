@@ -1,22 +1,24 @@
 package erp.mediator.p2;
 
-/**
- * 财务（生成应收）
- */
+/** 财务（生成应收）。 */
 public class FinanceSystem extends SubSystem {
     public FinanceSystem(ShipmentMediator mediator) {
         super(mediator, "财务");
-        // TODO: 交给父类构造
-        throw new UnsupportedOperationException("TODO: 尚未实现");
     }
 
     public boolean handle(ShipmentOrder order) {
-        // TODO: 打印生成应收单并返回 true
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (order == null) {
+            throw new IllegalArgumentException("order 不能为空");
+        }
+        lastError = "";
+        System.out.println("[财务] 按订单 " + order.getOrderNo()
+                + " 生成应收金额=" + order.getAmount().toPlainString());
+        return true;
     }
 
     public void rollback(ShipmentOrder order) {
-        // TODO: 打印冲销
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (order != null) {
+            System.out.println("[财务] 回滚订单 " + order.getOrderNo() + ": 冲销应收");
+        }
     }
 }

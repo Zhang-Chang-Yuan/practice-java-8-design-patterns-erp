@@ -1,25 +1,30 @@
 package erp.strategy.p3;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
-/**
- * 体积重计费
- */
+/** 体积重计费：max(实重, 体积重) 向上取整后乘单价。 */
 public class VolumetricStrategy implements FreightStrategy {
     private final BigDecimal perKg;
 
     public VolumetricStrategy(BigDecimal perKg) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (perKg == null || perKg.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("perKg 不能为空且不能为负");
+        }
+        this.perKg = perKg;
     }
 
     public BigDecimal calc(FreightContext ctx) {
-        // TODO: max(实重, 体积重) × perKg，向上取整
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (ctx == null) {
+            throw new IllegalArgumentException("ctx 不能为空");
+        }
+        BigDecimal actual = ctx.getWeightKg();
+        BigDecimal volumetric = ctx.volumetricWeight();
+        BigDecimal chargeable = actual.max(volumetric).setScale(0, RoundingMode.UP);
+        return chargeable.multiply(perKg).setScale(2, RoundingMode.HALF_UP);
     }
 
     public String code() {
-        // TODO: 返回 VOLUMETRIC
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "VOLUMETRIC";
     }
 }

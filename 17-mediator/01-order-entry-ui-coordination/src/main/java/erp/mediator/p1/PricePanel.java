@@ -1,26 +1,36 @@
 package erp.mediator.p1;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
-/**
- * 价格模块
- */
+/** 价格模块：VIP 9 折，STANDARD 原价。 */
 public class PricePanel extends Colleague {
-    private BigDecimal price = new BigDecimal("100");
+    private static final BigDecimal BASE_PRICE = new BigDecimal("100.00");
+
+    private BigDecimal price = BASE_PRICE;
+    private int applyCount;
 
     public PricePanel(OrderMediator mediator) {
         super(mediator, "价格面板");
-        // TODO: 交给父类构造
-        throw new UnsupportedOperationException("TODO: 尚未实现");
     }
 
     public void applyLevel(String level) {
-        // TODO: VIP 打 9 折，STANDARD 原价，然后 changed(PRICE_CHANGED, price)
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (level == null || level.trim().isEmpty()) {
+            throw new IllegalArgumentException("level 不能为空");
+        }
+        String normalized = level.trim();
+        if ("VIP".equalsIgnoreCase(normalized)) {
+            price = BASE_PRICE.multiply(new BigDecimal("0.90")).setScale(2, RoundingMode.HALF_UP);
+        } else if ("STANDARD".equalsIgnoreCase(normalized)) {
+            price = BASE_PRICE;
+        } else {
+            throw new IllegalArgumentException("未知价格等级: " + level);
+        }
+        applyCount++;
+        System.out.println("[价格面板] 按 " + normalized + " 计算价格=" + price.toPlainString());
+        changed("PRICE_CHANGED", price);
     }
 
-    public BigDecimal getPrice() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public BigDecimal getPrice() { return price; }
+    public int getApplyCount() { return applyCount; }
 }

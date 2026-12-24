@@ -1,26 +1,37 @@
 package erp.decorator.p2;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/**
- * 报表数据
- */
+/** 报表数据。 */
 public class ReportData {
-    private String title;
+    private String title = "";
     private final List<String[]> rows = new ArrayList<String[]>();
 
+    public ReportData() {
+    }
+
+    public ReportData(String title) {
+        this.title = title == null ? "" : title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title == null ? "" : title;
+    }
+
     public void addRow(String... cells) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (cells == null) {
+            throw new IllegalArgumentException("cells 不能为空");
+        }
+        rows.add(cells.clone());
     }
 
     public String getTitle() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return title;
     }
 
     public List<String[]> getRows() {
-        // TODO: 只读视图
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return Collections.unmodifiableList(rows);
     }
 }

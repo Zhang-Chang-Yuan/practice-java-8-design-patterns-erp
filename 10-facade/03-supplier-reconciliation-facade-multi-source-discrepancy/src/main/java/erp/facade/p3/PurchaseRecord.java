@@ -1,35 +1,30 @@
 package erp.facade.p3;
 
 import java.math.BigDecimal;
-import java.time.*;
-import java.util.function.*;
+import java.time.LocalDate;
 
-/**
- * 入库记录
- */
+/** 采购入库记录。 */
 public class PurchaseRecord {
-    private String supplier;
-    private String poNo;
-    private BigDecimal amount;
-    private LocalDate date;
+    private final String supplier;
+    private final String poNo;
+    private final BigDecimal amount;
+    private final LocalDate date;
 
-    public String getSupplier() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public PurchaseRecord(String supplier, String poNo, BigDecimal amount, LocalDate date) {
+        if (supplier == null || supplier.trim().isEmpty() || poNo == null || poNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("supplier/poNo 不能为空");
+        }
+        if (amount == null || date == null) {
+            throw new IllegalArgumentException("amount/date 不能为空");
+        }
+        this.supplier = supplier.trim();
+        this.poNo = poNo.trim();
+        this.amount = amount;
+        this.date = date;
     }
 
-    public String getPoNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getAmount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public LocalDate getDate() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getSupplier() { return supplier; }
+    public String getPoNo() { return poNo; }
+    public BigDecimal getAmount() { return amount; }
+    public LocalDate getDate() { return date; }
 }

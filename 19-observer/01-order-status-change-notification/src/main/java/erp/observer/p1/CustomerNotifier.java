@@ -1,16 +1,25 @@
 package erp.observer.p1;
 
-/**
- * 客户通知（邮件）
- */
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/** 客户通知（邮件）。 */
 public class CustomerNotifier implements OrderObserver {
+    private final List<String> receivedStatuses = new ArrayList<String>();
+
     public void onStatusChanged(OrderEvent e) {
-        // TODO: 打印 [EMAIL] 客户：订单 xxx 状态变为 yyy
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        receivedStatuses.add(e.getToStatus());
+        System.out.println("[EMAIL] 客户：订单 " + e.getOrderNo()
+                + " 状态变为 " + e.getToStatus()
+                + "（原 " + e.getFromStatus() + "）");
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "客户邮件";
+    }
+
+    public List<String> getReceivedStatuses() {
+        return Collections.unmodifiableList(new ArrayList<String>(receivedStatuses));
     }
 }

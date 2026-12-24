@@ -101,3 +101,9 @@
 | 扩展性 | 20 | 新增一种实现/规则时是否需要改动已有代码（开闭原则） |
 | 边界与健壮性 | 15 | 空值、并发、异常、非法输入 |
 | 代码风格 | 15 | 命名、常量、Javadoc、日志 |
+
+## 10. 实现说明：访问者模式的扩展代价（本题结论）
+
+- **新增一个“导出 JSON”操作**：只需新增 `JsonVisitor implements DocumentVisitor` 一个类；`DocumentPart` 及其 4 个元素类（`HeaderPart`、`DetailPart`、`TotalPart`、`NotePart`）**一行都不用改**。Demo 已用 `JsonVisitor` 验证。
+- **新增一种“折扣行”元素**：需要新增元素类（1 个），并在 `DocumentVisitor` 接口增加 `visit(DiscountLinePart)` 重载（1 个接口），同时修改已有所有访问者实现：`ValidationVisitor`、`XmlVisitor`、`AuditVisitor`、`JsonVisitor` 各补一个 `visit` 方法（4 个访问者类）。也就是“新增元素要改访问者接口 + 所有访问者实现”。
+- **结论**：访问者适合“元素结构稳定、业务操作经常新增”的场景；如果元素类型频繁新增，访问者会让所有访问者反复改动，此时应慎用或在元素侧用其他扩展机制。`23-3` 的业务恰好是单据元素稳定、校验/导出/审计操作持续增加，因此适合访问者模式。

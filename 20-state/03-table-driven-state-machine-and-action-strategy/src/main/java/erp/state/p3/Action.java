@@ -1,9 +1,6 @@
 package erp.state.p3;
 
-/**
- * 转换后动作
- */
+/** 转换后动作策略。 */
 public interface Action {
-    /** TODO: 执行动作 */
     void execute(TransitionContext ctx);
 }

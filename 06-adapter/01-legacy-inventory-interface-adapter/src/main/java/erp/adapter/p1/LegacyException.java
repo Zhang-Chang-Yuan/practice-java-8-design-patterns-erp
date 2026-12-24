@@ -1,12 +1,12 @@
 package erp.adapter.p1;
 
-/**
- * 老接口抛的异常（不能改）
- */
+/** 老接口抛出的异常（第三方，不能改）。 */
 public class LegacyException extends RuntimeException {
     public LegacyException(String message) {
         super(message);
-        // TODO: 交给父类构造
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    }
+
+    public LegacyException(String message, Throwable cause) {
+        super(message, cause);
     }
 }

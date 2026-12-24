@@ -1,24 +1,29 @@
 package erp.decorator.p2;
 
-import java.util.stream.*;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.zip.GZIPOutputStream;
 
-/**
- * GZIP 压缩装饰器
- */
+/** GZIP 压缩装饰器。 */
 public class CompressExporter extends AbstractExporterDecorator {
     public CompressExporter(ReportExporter delegate) {
         super(delegate);
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
     }
 
     public byte[] export(ReportData data) {
-        // TODO: 用 GZIPOutputStream 压缩 delegate 的输出
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        byte[] input = delegate.export(data);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        try (GZIPOutputStream gzip = new GZIPOutputStream(out)) {
+            gzip.write(input);
+            gzip.finish();
+        } catch (IOException e) {
+            throw new UncheckedIOException("GZIP 压缩失败", e);
+        }
+        return out.toByteArray();
     }
 
     public String describe() {
-        // TODO: 拼 -> Gzip
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return delegate.describe() + " -> Gzip";
     }
 }

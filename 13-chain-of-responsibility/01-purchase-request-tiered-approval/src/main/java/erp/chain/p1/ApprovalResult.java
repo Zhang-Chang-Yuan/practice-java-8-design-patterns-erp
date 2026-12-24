@@ -1,11 +1,10 @@
 package erp.chain.p1;
 
-import java.util.*;
-import java.nio.file.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/**
- * 审批结果
- */
+/** 审批结果：是否通过、最终审批人、经过的路径与说明。 */
 public class ApprovalResult {
     private final boolean approved;
     private final String approver;
@@ -13,27 +12,32 @@ public class ApprovalResult {
     private final String message;
 
     public ApprovalResult(boolean approved, String approver, String message) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        this.approved = approved;
+        this.approver = approver;
+        this.message = message == null ? "" : message;
     }
 
     public void addPath(String role) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (role != null) {
+            path.add(role);
+        }
     }
 
-    public boolean isApproved() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    /** 转发回溯时把当前节点插到路径最前面。 */
+    public void prependPath(String role) {
+        if (role != null) {
+            path.add(0, role);
+        }
     }
 
-    public String getApprover() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public boolean isApproved() { return approved; }
+    public String getApprover() { return approver; }
+    public String getMessage() { return message; }
+    public List<String> getPath() { return Collections.unmodifiableList(path); }
 
+    @Override
     public String toString() {
-        // TODO: 含路径
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "ApprovalResult{approved=" + approved + ", approver='" + approver
+                + "', path=" + path + ", message='" + message + "'}";
     }
 }

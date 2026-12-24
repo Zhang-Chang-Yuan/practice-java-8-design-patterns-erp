@@ -1,12 +1,8 @@
 package erp.decorator.p2;
 
-/**
- * 导出组件
- */
+/** 报表导出组件接口。 */
 public interface ReportExporter {
-    /** TODO: 导出字节 */
     byte[] export(ReportData data);
 
-    /** TODO: 链路描述 */
     String describe();
 }

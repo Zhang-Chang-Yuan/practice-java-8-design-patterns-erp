@@ -1,16 +1,23 @@
 package erp.observer.p1;
 
-/**
- * 财务通知（开票）
- */
+/** 财务通知（仅在 PAID 时开票）。 */
 public class FinanceNotifier implements OrderObserver {
+    private int invoiceCount;
+
     public void onStatusChanged(OrderEvent e) {
-        // TODO: 仅在 PAID 时开票，打印金额
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (!"PAID".equals(e.getToStatus())) {
+            return;
+        }
+        invoiceCount++;
+        System.out.println("[FINANCE] 财务：订单 " + e.getOrderNo()
+                + " 开票，金额=" + e.getAmount().toPlainString());
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "财务开票";
+    }
+
+    public int getInvoiceCount() {
+        return invoiceCount;
     }
 }

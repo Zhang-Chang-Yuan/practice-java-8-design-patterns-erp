@@ -3,35 +3,44 @@ package erp.factorymethod.p3;
 import java.math.BigDecimal;
 
 /**
- * 入库明细行
+ * 入库明细行。
  */
 public class InboundLine {
-    private String itemCode;
-    private BigDecimal qty;
-    private String batchNo;
+    private final String itemCode;
+    private final BigDecimal qty;
+    private final String batchNo;
+    private final int lineNumber;
 
     public InboundLine(String itemCode, BigDecimal qty, String batchNo) {
-        // TODO: 赋值；批次为 null/空时填 NA
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        this(itemCode, qty, batchNo, 0);
+    }
+
+    public InboundLine(String itemCode, BigDecimal qty, String batchNo, int lineNumber) {
+        this.itemCode = itemCode;
+        this.qty = qty;
+        this.batchNo = (batchNo == null || batchNo.trim().isEmpty()) ? "NA" : batchNo.trim();
+        this.lineNumber = lineNumber;
     }
 
     public String getItemCode() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return itemCode;
     }
 
     public BigDecimal getQty() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return qty;
     }
 
     public String getBatchNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return batchNo;
     }
 
+    public int getLineNumber() {
+        return lineNumber;
+    }
+
+    @Override
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "InboundLine{itemCode='" + itemCode + "', qty=" + qty
+                + ", batchNo='" + batchNo + "', lineNumber=" + lineNumber + "}";
     }
 }

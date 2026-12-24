@@ -1,29 +1,28 @@
 package erp.command.p2;
 
-/**
- * 过账命令
- */
+/** 过账命令。 */
 public class PostVoucherCommand implements Command {
     private final Ledger ledger;
     private final Voucher voucher;
 
     public PostVoucherCommand(Ledger ledger, Voucher voucher) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (ledger == null || voucher == null) {
+            throw new IllegalArgumentException("ledger/voucher 不能为空");
+        }
+        this.ledger = ledger;
+        this.voucher = voucher;
     }
 
     public void execute() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        ledger.post(voucher);
     }
 
     public void undo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        ledger.unpost(voucher);
     }
 
     public String description() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "过账[" + voucher.getVoucherNo() + "] " + voucher.getSummary()
+                + " 金额=" + voucher.getAmount().toPlainString();
     }
 }

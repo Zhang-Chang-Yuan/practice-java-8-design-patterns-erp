@@ -1,38 +1,35 @@
 package erp.state.p1;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
-/**
- * 已发货
- */
+/** 已发货：只能完成。 */
 public class ShippedState implements OrderState {
+    private static final Set<String> ALLOWED = Collections.unmodifiableSet(
+            new LinkedHashSet<String>(Collections.singletonList("complete")));
+
     public void pay(Order order) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("pay", order);
     }
 
     public void ship(Order order) {
-        // TODO: 抛异常（重复发货）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("ship", order);
     }
 
     public void cancel(Order order) {
-        // TODO: 抛异常（已发货不能取消）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("cancel", order);
     }
 
     public void complete(Order order) {
-        // TODO: 切到 COMPLETED
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        order.setState(new CompletedState());
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "已发货";
     }
 
     public Set<String> allowedActions() {
-        // TODO: complete
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return ALLOWED;
     }
 }

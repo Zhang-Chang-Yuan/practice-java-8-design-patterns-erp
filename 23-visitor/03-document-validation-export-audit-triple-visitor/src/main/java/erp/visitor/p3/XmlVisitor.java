@@ -1,40 +1,62 @@
 package erp.visitor.p3;
 
-import java.util.*;
+import java.math.BigDecimal;
+import java.util.List;
 
-/**
- * XML 导出访问者
- */
+/** XML 导出访问者。 */
 public class XmlVisitor implements DocumentVisitor {
     private final StringBuilder sb = new StringBuilder("<document>\n");
+    private boolean closed;
 
     public void visit(HeaderPart p) {
-        // TODO: 拼 <header docNo=... customer=.../>
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        sb.append("  <header docNo=\"").append(escape(p.getDocNo()))
+                .append("\" customer=\"").append(escape(p.getCustomer()))
+                .append("\"/>\n");
     }
 
     public void visit(DetailPart p) {
-        // TODO: 拼 <details><amount>...</amount></details>
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        sb.append("  <details>\n");
+        for (BigDecimal amount : p.getAmounts()) {
+            sb.append("    <amount>").append(amount.toPlainString())
+                    .append("</amount>\n");
+        }
+        sb.append("  </details>\n");
     }
 
     public void visit(TotalPart p) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        sb.append("  <total>").append(p.getTotal().toPlainString())
+                .append("</total>\n");
     }
 
     public void visit(NotePart p) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        sb.append("  <note>").append(escape(p.getNote())).append("</note>\n");
     }
 
     public String xml() {
-        // TODO: 补 </document> 后返回
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (!closed) {
+            sb.append("</document>\n");
+            closed = true;
+        }
+        return sb.toString();
     }
 
     public void visitAll(List<DocumentPart> parts) {
-        // TODO: 遍历 accept 自己
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (parts == null) {
+            throw new IllegalArgumentException("parts 不能为空");
+        }
+        for (DocumentPart part : parts) {
+            if (part != null) {
+                part.accept(this);
+            }
+        }
+    }
+
+    private static String escape(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replace("&", "&amp;").replace("<", "&lt;")
+                .replace(">", "&gt;").replace("\"", "&quot;")
+                .replace("'", "&apos;");
     }
 }

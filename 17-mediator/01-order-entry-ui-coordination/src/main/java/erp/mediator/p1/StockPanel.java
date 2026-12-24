@@ -1,25 +1,32 @@
 package erp.mediator.p1;
 
-/**
- * 库存模块
- */
+/** 库存模块。 */
 public class StockPanel extends Colleague {
-    private int stock = 50;
+    private final int stock = 50;
     private int reserved;
 
     public StockPanel(OrderMediator mediator) {
         super(mediator, "库存面板");
-        // TODO: 交给父类构造
-        throw new UnsupportedOperationException("TODO: 尚未实现");
     }
 
     public void reserve(int qty) {
-        // TODO: 不足打印提示，足够则 reserved+=qty 并 changed(STOCK_CHANGED, reserved)
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (qty <= 0) {
+            throw new IllegalArgumentException("qty 必须大于 0，实际=" + qty);
+        }
+        int available = available();
+        if (qty > available) {
+            System.out.println("[库存面板] 库存不足: 需要=" + qty + "，可用=" + available);
+            return;
+        }
+        reserved += qty;
+        System.out.println("[库存面板] 预占 " + qty + "，累计预占=" + reserved
+                + "，可用=" + available());
+        changed("STOCK_CHANGED", Integer.valueOf(reserved));
     }
 
     public int available() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return stock - reserved;
     }
+
+    public int getReserved() { return reserved; }
 }

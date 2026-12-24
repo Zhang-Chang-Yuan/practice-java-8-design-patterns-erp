@@ -1,26 +1,34 @@
 package erp.factorymethod.p2;
 
 /**
- * 京东实现（模拟）
+ * 京东物流实现（模拟）。
  */
 public class JdShippingService implements ShippingService {
+    private static final String CODE = "JD";
+
     public String carrierCode() {
-        // TODO: 返回 JD
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return CODE;
     }
 
     public String createWaybill(Shipment s) {
-        // TODO: 返回 JD-<orderNo>
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (s == null) {
+            throw new IllegalArgumentException("运单数据不能为空");
+        }
+        return CODE + "-" + s.getOrderNo();
     }
 
     public String queryTrace(String waybillNo) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        requirePrefix(waybillNo);
+        return "京东轨迹[" + waybillNo + "]: 已出库 -> 派送中";
     }
 
     public void cancel(String waybillNo) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        requirePrefix(waybillNo);
+    }
+
+    private static void requirePrefix(String waybillNo) {
+        if (waybillNo == null || !waybillNo.startsWith(CODE + "-")) {
+            throw new IllegalArgumentException("京东面单号格式非法: " + waybillNo);
+        }
     }
 }

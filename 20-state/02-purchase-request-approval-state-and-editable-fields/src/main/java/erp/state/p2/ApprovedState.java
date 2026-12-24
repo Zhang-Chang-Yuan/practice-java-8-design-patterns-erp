@@ -1,43 +1,36 @@
 package erp.state.p2;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.Set;
 
-/**
- * 已通过
- */
+/** 已通过：不可编辑，可关闭。 */
 public class ApprovedState implements PrApplyState {
     public void submit(PurchaseApply apply) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("submit", apply);
     }
 
     public void approve(PurchaseApply apply) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("approve", apply);
     }
 
     public void reject(PurchaseApply apply, String reason) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("reject", apply);
     }
 
     public void close(PurchaseApply apply) {
-        // TODO: 切到 CLOSED
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        apply.setState(new ClosedState(), apply.getOperator());
     }
 
     public void edit(PurchaseApply apply, String field, String value) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw new IllegalStateException("当前状态 " + name() + " 不可编辑字段 "
+                + field + "，可编辑字段: " + editableFields());
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "已通过";
     }
 
     public Set<String> editableFields() {
-        // TODO: 空集合
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return Collections.emptySet();
     }
 }

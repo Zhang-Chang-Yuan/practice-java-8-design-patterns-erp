@@ -1,23 +1,21 @@
 package erp.decorator.p3;
 
-/**
- * 装饰器基类
- */
+/** 库存服务装饰器基类。 */
 public abstract class AbstractStockDecorator implements StockQueryService {
     protected final StockQueryService delegate;
 
     protected AbstractStockDecorator(StockQueryService delegate) {
-        // TODO: 拒绝 null
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (delegate == null) {
+            throw new IllegalArgumentException("delegate 不能为空");
+        }
+        this.delegate = delegate;
     }
 
     public int query(String item, String wh) {
-        // TODO: 默认转发
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return delegate.query(item, wh);
     }
 
     public void deduct(String item, String wh, int qty) {
-        // TODO: 默认转发
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        delegate.deduct(item, wh, qty);
     }
 }

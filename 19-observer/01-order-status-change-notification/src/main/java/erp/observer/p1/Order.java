@@ -1,11 +1,10 @@
 package erp.observer.p1;
 
-import java.util.*;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * 订单（主题实现）
- */
+/** 订单（主题实现）。这里不引用任何具体观察者类。 */
 public class Order implements OrderSubject {
     private final String orderNo;
     private final BigDecimal amount;
@@ -13,32 +12,61 @@ public class Order implements OrderSubject {
     private final List<OrderObserver> observers = new ArrayList<OrderObserver>();
 
     public Order(String orderNo, BigDecimal amount) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (orderNo == null || orderNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("orderNo 不能为空");
+        }
+        if (amount == null) {
+            throw new IllegalArgumentException("amount 不能为空");
+        }
+        this.orderNo = orderNo.trim();
+        this.amount = amount;
     }
 
-    public void attach(OrderObserver o) {
-        // TODO: 拒绝重复
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public synchronized void attach(OrderObserver o) {
+        if (o == null) {
+            throw new IllegalArgumentException("observer 不能为空");
+        }
+        // 同一观察者重复 attach 只保留一次
+        if (!observers.contains(o)) {
+            observers.add(o);
+        }
     }
 
-    public void detach(OrderObserver o) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public synchronized void detach(OrderObserver o) {
+        if (o != null) {
+            observers.remove(o);
+        }
     }
 
     public void notifyAll(OrderEvent e) {
-        // TODO: 遍历 new ArrayList<>(observers)
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (e == null) {
+            throw new IllegalArgumentException("event 不能为空");
+        }
+        // 遍历副本：回调中 detach/attach 不会触发 CME
+        List<OrderObserver> snapshot;
+        synchronized (this) {
+            snapshot = new ArrayList<OrderObserver>(observers);
+        }
+        for (OrderObserver observer : snapshot) {
+            observer.onStatusChanged(e);
+        }
     }
 
     public void changeStatus(String newStatus) {
-        // TODO: 更新状态后构造 OrderEvent 并通知
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (newStatus == null || newStatus.trim().isEmpty()) {
+            throw new IllegalArgumentException("newStatus 不能为空");
+        }
+        String from = status;
+        String to = newStatus.trim();
+        status = to;
+        notifyAll(new OrderEvent(orderNo, from, to, amount));
     }
 
     public String getStatus() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return status;
+    }
+
+    public synchronized int observerCount() {
+        return observers.size();
     }
 }

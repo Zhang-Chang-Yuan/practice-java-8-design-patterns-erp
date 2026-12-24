@@ -1,26 +1,41 @@
 package erp.visitor.p2;
 
-import java.util.*;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/**
- * 清单导出访问者
- */
+/** 清单导出访问者：按层级缩进输出。 */
 public class ExportVisitor implements BomVisitor {
     private final List<String> lines = new ArrayList<String>();
     private int level;
 
     public void visit(MaterialNode node) {
-        // TODO: 按 level 缩进输出
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        addLine(node.code(), node.getName(), node.getQty());
     }
 
     public void visit(AssemblyNode node) {
-        // TODO: 输出后 level++ 递归子件再 level--
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        addLine(node.code(), node.getName(), node.getQty());
+        level++;
+        try {
+            for (BomElement child : node.getChildren()) {
+                child.accept(this);
+            }
+        } finally {
+            level--;
+        }
+    }
+
+    private void addLine(String code, String name, BigDecimal qty) {
+        StringBuilder indent = new StringBuilder();
+        for (int i = 0; i < level; i++) {
+            indent.append("  ");
+        }
+        lines.add(indent + "L" + level + " " + code + " " + name
+                + " 用量=" + qty.toPlainString());
     }
 
     public List<String> getLines() {
-        // TODO: 只读视图
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return Collections.unmodifiableList(new ArrayList<String>(lines));
     }
 }

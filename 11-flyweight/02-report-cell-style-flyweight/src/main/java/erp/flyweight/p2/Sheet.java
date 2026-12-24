@@ -1,25 +1,48 @@
 package erp.flyweight.p2;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
-/**
- * 工作表
- */
+/** 工作表：批量生成单元格并统计样式复用。 */
 public class Sheet {
+    private static final String[] FONTS = {"Arial", "Arial", "Arial"};
+    private static final String[] BORDERS = {"thin", "thin", "bold"};
+    private static final String[] BGS = {"#FFFFFF", "#F5F5F5", "#FFF2CC"};
+    private static final String[] ALIGNS = {"left", "center", "right"};
+
     private final List<Cell> cells = new ArrayList<Cell>();
 
     public void fill(int rows, int cols, StyleFactory factory) {
-        // TODO: 按行列奇偶用 3 种样式填充，value 为 r*c
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (rows < 0 || cols < 0) {
+            throw new IllegalArgumentException("rows/cols 不能为负数");
+        }
+        if (factory == null) {
+            throw new IllegalArgumentException("factory 不能为空");
+        }
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                int kind = (r + c) % 3;
+                CellStyle style = factory.get(FONTS[kind], BORDERS[kind], BGS[kind], ALIGNS[kind]);
+                cells.add(new Cell(r, c, String.valueOf(r * c), style));
+            }
+        }
     }
 
     public int cellCount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return cells.size();
     }
 
     public long distinctStyles() {
-        // TODO: 按 style 去重计数
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        Set<CellStyle> styles = new HashSet<CellStyle>();
+        for (Cell cell : cells) {
+            styles.add(cell.getStyle());
+        }
+        return styles.size();
+    }
+
+    public Cell firstCell() {
+        return cells.isEmpty() ? null : cells.get(0);
     }
 }

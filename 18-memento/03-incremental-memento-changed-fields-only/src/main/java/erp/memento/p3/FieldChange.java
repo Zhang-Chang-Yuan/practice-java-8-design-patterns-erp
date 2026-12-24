@@ -1,35 +1,30 @@
 package erp.memento.p3;
 
-/**
- * 字段变更
- */
+/** 单个字段变更：oldValue -> newValue。 */
 public class FieldChange {
     private final String field;
     private final String oldValue;
     private final String newValue;
 
     public FieldChange(String field, String oldValue, String newValue) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (field == null || field.trim().isEmpty()) {
+            throw new IllegalArgumentException("field 不能为空");
+        }
+        this.field = field.trim();
+        this.oldValue = oldValue;
+        this.newValue = newValue;
     }
 
-    public String getField() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getField() { return field; }
+    public String getOldValue() { return oldValue; }
+    public String getNewValue() { return newValue; }
 
-    public String getOldValue() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public String getNewValue() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
+    @Override
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return field + ": " + display(oldValue) + " -> " + display(newValue);
+    }
+
+    private static String display(String value) {
+        return value == null ? "<null>" : value;
     }
 }

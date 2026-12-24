@@ -1,24 +1,29 @@
 package erp.mediator.p1;
 
-/**
- * 同事基类
- */
+/** 同事基类。 */
 public abstract class Colleague {
     protected final OrderMediator mediator;
     protected final String name;
 
     protected Colleague(OrderMediator mediator, String name) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (mediator == null) {
+            throw new IllegalArgumentException("mediator 不能为空");
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("name 不能为空");
+        }
+        this.mediator = mediator;
+        this.name = name.trim();
     }
 
     public void changed(String event, Object data) {
-        // TODO: 调 mediator.notify
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (event == null || event.trim().isEmpty()) {
+            throw new IllegalArgumentException("event 不能为空");
+        }
+        mediator.notify(this, event, data);
     }
 
     public String getName() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return name;
     }
 }

@@ -2,9 +2,7 @@ package erp.visitor.p2;
 
 import java.math.BigDecimal;
 
-/**
- * 采购件
- */
+/** 采购件。 */
 public class MaterialNode implements BomElement {
     private final String code;
     private final String name;
@@ -12,32 +10,30 @@ public class MaterialNode implements BomElement {
     private final BigDecimal qty;
 
     public MaterialNode(String code, String name, BigDecimal unitPrice, BigDecimal qty) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (code == null || code.trim().isEmpty()) {
+            throw new IllegalArgumentException("code 不能为空");
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("name 不能为空");
+        }
+        if (unitPrice == null || unitPrice.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("unitPrice 不能为空且不能为负");
+        }
+        if (qty == null || qty.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("qty 必须大于 0");
+        }
+        this.code = code.trim();
+        this.name = name.trim();
+        this.unitPrice = unitPrice;
+        this.qty = qty;
     }
 
     public void accept(BomVisitor v) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        v.visit(this);
     }
 
-    public String code() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public String getName() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getUnitPrice() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getQty() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String code() { return code; }
+    public String getName() { return name; }
+    public BigDecimal getUnitPrice() { return unitPrice; }
+    public BigDecimal getQty() { return qty; }
 }

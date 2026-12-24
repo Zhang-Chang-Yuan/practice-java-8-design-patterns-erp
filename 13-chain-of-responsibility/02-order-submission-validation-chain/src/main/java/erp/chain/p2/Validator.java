@@ -1,14 +1,11 @@
 package erp.chain.p2;
 
-import java.util.*;
+import java.util.List;
 
-/**
- * 校验器
- */
+/** 订单校验器。 */
 public interface Validator {
-    /** TODO: 校验，错误塞进 errors */
+    /** 校验失败时把错误塞进 errors，不抛业务异常。 */
     void validate(OrderContext ctx, List<String> errors);
 
-    /** TODO: 校验器名 */
     String name();
 }

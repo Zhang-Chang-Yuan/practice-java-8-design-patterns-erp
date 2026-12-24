@@ -1,38 +1,73 @@
 package erp.memento.p2;
 
-import java.util.*;
 import java.math.BigDecimal;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
-/**
- * 账套（Originator）
- */
+/** 账套（Originator）。 */
 public class Ledger {
     private final Map<String, BigDecimal> balances = new LinkedHashMap<String, BigDecimal>();
-    private String period;
+    private String period = "INIT";
     private int version;
 
     public void post(String account, BigDecimal amount) {
-        // TODO: 累加余额（不存在则初始化为 0）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (account == null || account.trim().isEmpty()) {
+            throw new IllegalArgumentException("account 不能为空");
+        }
+        if (amount == null) {
+            throw new IllegalArgumentException("amount 不能为空");
+        }
+        String key = account.trim();
+        BigDecimal old = balances.get(key);
+        if (old == null) {
+            old = BigDecimal.ZERO;
+        }
+        balances.put(key, old.add(amount));
+        version++;
     }
 
     public BigDecimal balanceOf(String account) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (account == null || account.trim().isEmpty()) {
+            throw new IllegalArgumentException("account 不能为空");
+        }
+        BigDecimal value = balances.get(account.trim());
+        return value == null ? BigDecimal.ZERO : value;
     }
 
+    /** 复制余额到不可变备忘录，并推进版本号。 */
     public LedgerMemento snapshot(String tag) {
-        // TODO: 复制余额、version++
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (tag == null || tag.trim().isEmpty()) {
+            throw new IllegalArgumentException("tag 不能为空");
+        }
+        version++;
+        return new LedgerMemento(balances, period, version, System.currentTimeMillis());
     }
 
     public void restore(LedgerMemento m) {
-        // TODO: 清空并恢复余额
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (m == null) {
+            throw new IllegalArgumentException("memento 不能为空");
+        }
+        balances.clear();
+        for (Map.Entry<String, BigDecimal> entry : m.getBalances().entrySet()) {
+            balances.put(entry.getKey(), entry.getValue());
+        }
+        period = m.getPeriod();
+        version = m.getVersion();
     }
 
     public Map<String, BigDecimal> view() {
-        // TODO: 只读视图
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return Collections.unmodifiableMap(new LinkedHashMap<String, BigDecimal>(balances));
     }
+
+    public void beginPeriod(String period) {
+        if (period == null || period.trim().isEmpty()) {
+            throw new IllegalArgumentException("period 不能为空");
+        }
+        this.period = period.trim();
+        version++;
+    }
+
+    public String getPeriod() { return period; }
+    public int getVersion() { return version; }
 }

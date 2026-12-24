@@ -1,28 +1,38 @@
 package erp.proxy.p2;
 
-import java.util.*;
-import java.lang.reflect.*;
-import java.util.function.*;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 
-/**
- * 当前用户（与第一题同样的结构，可复用你的写法）
- */
+/** 当前用户上下文。 */
 public class UserContext {
     private final String userId;
     private final Set<String> roles = new HashSet<String>();
 
     public UserContext(String userId, String... roles) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (userId == null || userId.trim().isEmpty()) {
+            throw new IllegalArgumentException("userId 不能为空");
+        }
+        this.userId = userId.trim();
+        if (roles != null) {
+            for (String role : roles) {
+                if (role != null && !role.trim().isEmpty()) {
+                    this.roles.add(role.trim().toUpperCase(Locale.ROOT));
+                }
+            }
+        }
     }
 
     public boolean hasRole(String role) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return role != null && roles.contains(role.trim().toUpperCase(Locale.ROOT));
     }
 
     public String getUserId() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return userId;
+    }
+
+    public Set<String> getRoles() {
+        return Collections.unmodifiableSet(roles);
     }
 }

@@ -1,8 +1,6 @@
 package erp.adapter.p2;
 
-/**
- * 统一付款结果
- */
+/** 统一付款结果。 */
 public class PaymentResult {
     private final boolean success;
     private final String code;
@@ -10,32 +8,28 @@ public class PaymentResult {
     private final String bankTradeNo;
 
     private PaymentResult(boolean success, String code, String message, String bankTradeNo) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        this.success = success;
+        this.code = code;
+        this.message = message;
+        this.bankTradeNo = bankTradeNo;
     }
 
     public static PaymentResult ok(String bankTradeNo) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new PaymentResult(true, "SUCCESS", "支付成功", bankTradeNo);
     }
 
     public static PaymentResult fail(String code, String message) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new PaymentResult(false, code, message, null);
     }
 
-    public boolean isSuccess() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public boolean isSuccess() { return success; }
+    public String getCode() { return code; }
+    public String getMessage() { return message; }
+    public String getBankTradeNo() { return bankTradeNo; }
 
-    public String getBankTradeNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
+    @Override
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "PaymentResult{success=" + success + ", code='" + code
+                + "', message='" + message + "', bankTradeNo='" + bankTradeNo + "'}";
     }
 }

@@ -1,38 +1,31 @@
 package erp.state.p1;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.Set;
 
-/**
- * 已取消
- */
+/** 已取消：终态。 */
 public class CancelledState implements OrderState {
     public void pay(Order order) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("pay", order);
     }
 
     public void ship(Order order) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("ship", order);
     }
 
     public void cancel(Order order) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("cancel", order);
     }
 
     public void complete(Order order) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("complete", order);
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "已取消";
     }
 
     public Set<String> allowedActions() {
-        // TODO: 空集合
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return Collections.emptySet();
     }
 }

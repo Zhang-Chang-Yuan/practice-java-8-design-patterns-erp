@@ -1,26 +1,20 @@
 package erp.abstractfactory.p1;
 
-/**
- * PDF 套件工厂（三个产品由你实现）
- */
+/** PDF 套件工厂：三件产品全部来自 PDF 族。 */
 public class PdfSuiteFactory implements ReportSuiteFactory {
     public Table createTable() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new PdfTable();
     }
 
     public Chart createChart() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new PdfChart();
     }
 
     public Style createStyle() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new PdfStyle();
     }
 
     public String suiteName() {
-        // TODO: 返回 PDF
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "PDF";
     }
 }

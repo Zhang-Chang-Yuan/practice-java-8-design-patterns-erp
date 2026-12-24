@@ -1,38 +1,60 @@
 package erp.proxy.p3;
 
-import java.util.*;
-import java.util.function.*;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
 
-/**
- * 虚拟代理（懒加载）
- */
+/** 虚拟代理：第一次调用任何方法时才初始化真实对象。 */
 public class LazyReportProxy implements BigReport {
     private final Supplier<BigReport> supplier;
-    private BigReport real;
-    private long initMs = -1;
+    private final Object lock = new Object();
+    private volatile BigReport real;
+    private volatile long initMs = -1L;
 
     public LazyReportProxy(Supplier<BigReport> supplier) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (supplier == null) {
+            throw new IllegalArgumentException("supplier 不能为空");
+        }
+        this.supplier = supplier;
     }
 
     public List<String[]> rows(int offset, int limit) {
-        // TODO: 首次调用才 getReal()，并打印初始化耗时
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return getReal().rows(offset, limit);
     }
 
     public int totalRows() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return getReal().totalRows();
     }
 
     public byte[] exportAll() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return getReal().exportAll();
+    }
+
+    public boolean isInitialized() {
+        return real != null;
+    }
+
+    public long getInitMs() {
+        return initMs;
     }
 
     private BigReport getReal() {
-        // TODO: 双重检查，只初始化一次
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        BigReport local = real;
+        if (local == null) {
+            synchronized (lock) {
+                local = real;
+                if (local == null) {
+                    long start = System.nanoTime();
+                    local = supplier.get();
+                    if (local == null) {
+                        throw new IllegalStateException("Supplier 返回了 null BigReport");
+                    }
+                    initMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
+                    real = local;
+                    System.out.println("[LAZY] 第一次访问触发了真实对象初始化，耗时=" + initMs + " ms");
+                }
+            }
+        }
+        return local;
     }
 }

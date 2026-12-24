@@ -1,9 +1,10 @@
 package erp.factorymethod.p2;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 
 /**
- * 运单数据（不可变）
+ * 运单数据（不可变）。
  */
 public class Shipment {
     private final String orderNo;
@@ -12,27 +13,40 @@ public class Shipment {
     private final BigDecimal weightKg;
 
     public Shipment(String orderNo, String receiver, String address, BigDecimal weightKg) {
-        // TODO: 赋值，参数校验交给调用方
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (orderNo == null || orderNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("orderNo 不能为空");
+        }
+        if (receiver == null || receiver.trim().isEmpty()) {
+            throw new IllegalArgumentException("receiver 不能为空");
+        }
+        if (weightKg == null || weightKg.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("weightKg 不能为空且不能为负数");
+        }
+        this.orderNo = orderNo.trim();
+        this.receiver = receiver.trim();
+        this.address = address == null ? "" : address.trim();
+        this.weightKg = weightKg;
     }
 
     public String getOrderNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return orderNo;
     }
 
     public BigDecimal getWeightKg() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return weightKg;
     }
 
     public String getReceiver() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return receiver;
     }
 
+    public String getAddress() {
+        return address;
+    }
+
+    @Override
     public String toString() {
-        // TODO: 便于日志打印
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "Shipment{orderNo='" + orderNo + "', receiver='" + receiver
+                + "', address='" + address + "', weightKg=" + weightKg + "}";
     }
 }

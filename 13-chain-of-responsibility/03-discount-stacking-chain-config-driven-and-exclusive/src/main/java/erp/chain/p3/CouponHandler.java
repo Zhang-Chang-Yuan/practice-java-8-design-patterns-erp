@@ -1,25 +1,36 @@
 package erp.chain.p3;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
-/**
- * 优惠券（与品类折扣互斥）
- */
+/** 优惠券：减固定金额；与 CATEGORY 互斥，发现已应用品类折扣则跳过并终止链。 */
 public class CouponHandler extends DiscountHandler {
     private final BigDecimal couponValue;
 
     public CouponHandler(BigDecimal couponValue) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (couponValue == null || couponValue.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("couponValue 必须大于 0");
+        }
+        this.couponValue = couponValue;
     }
 
     protected void doHandle(DiscountContext ctx) {
-        // TODO: 若已应用 CATEGORY 则记录跳过并停止，否则减券额
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (ctx.hasApplied(ruleName())) {
+            return;
+        }
+        if (ctx.hasApplied("CATEGORY")) {
+            ctx.recordSkip(ruleName(), "与CATEGORY互斥");
+            ctx.stop();
+            return;
+        }
+        BigDecimal nextAmount = ctx.getCurrent().subtract(couponValue);
+        if (nextAmount.compareTo(BigDecimal.ZERO) < 0) {
+            nextAmount = BigDecimal.ZERO;
+        }
+        ctx.apply(ruleName(), nextAmount.setScale(2, RoundingMode.HALF_UP));
     }
 
     public String ruleName() {
-        // TODO: 返回 COUPON
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "COUPON";
     }
 }

@@ -1,22 +1,31 @@
 package erp.decorator.p2;
 
-/**
- * 水印装饰器
- */
+import java.nio.charset.StandardCharsets;
+
+/** 水印装饰器：先取 delegate 输出，再在每个文本行末尾追加水印。 */
 public class WatermarkExporter extends AbstractExporterDecorator {
+    private static final String WATERMARK = "【内部资料】";
+
     public WatermarkExporter(ReportExporter delegate) {
         super(delegate);
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
     }
 
     public byte[] export(ReportData data) {
-        // TODO: 先取 delegate 的输出，按行追加水印后返回（注意 UTF-8 编解码）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        byte[] raw = delegate.export(data);
+        String text = new String(raw, StandardCharsets.UTF_8);
+        String[] lines = text.split("\n", -1);
+        StringBuilder sb = new StringBuilder(text.length() + lines.length * WATERMARK.length());
+        for (int i = 0; i < lines.length; i++) {
+            String line = lines[i];
+            if (i == lines.length - 1 && line.isEmpty()) {
+                continue; // 保留原有末尾换行，不额外多一行空水印
+            }
+            sb.append(line).append(WATERMARK).append('\n');
+        }
+        return sb.toString().getBytes(StandardCharsets.UTF_8);
     }
 
     public String describe() {
-        // TODO: 拼 -> Watermark
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return delegate.describe() + " -> Watermark";
     }
 }

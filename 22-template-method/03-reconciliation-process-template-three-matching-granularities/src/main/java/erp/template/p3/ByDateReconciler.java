@@ -1,18 +1,17 @@
 package erp.template.p3;
 
-import java.time.*;
+import java.time.YearMonth;
 
-/**
- * 按日期对账
- */
+/** 按日期汇总比对金额。 */
 public class ByDateReconciler extends AbstractReconciler {
     protected void match(ReconciliationReport report) {
-        // TODO: 按日期汇总金额比对
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        compareGrouped(report,
+                sumBy(purchaseRows(), "date"),
+                sumBy(invoiceRows(), "date"),
+                "DATE");
     }
 
     protected void load(String supplier, YearMonth period) {
-        // TODO: 覆盖默认实现，打印'按日期加载'
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        System.out.println("[按日期加载] supplier=" + supplier + ", period=" + period);
     }
 }

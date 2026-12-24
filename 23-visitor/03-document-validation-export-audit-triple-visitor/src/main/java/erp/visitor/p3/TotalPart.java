@@ -2,29 +2,26 @@ package erp.visitor.p3;
 
 import java.math.BigDecimal;
 
-/**
- * 合计
- */
+/** 合计。 */
 public class TotalPart implements DocumentPart {
     private final BigDecimal total;
 
     public TotalPart(BigDecimal total) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (total == null) {
+            throw new IllegalArgumentException("total 不能为空");
+        }
+        this.total = total;
     }
 
     public void accept(DocumentVisitor v) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        v.visit(this);
     }
 
     public String title() {
-        // TODO: 返回 合计
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "合计";
     }
 
     public BigDecimal getTotal() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return total;
     }
 }

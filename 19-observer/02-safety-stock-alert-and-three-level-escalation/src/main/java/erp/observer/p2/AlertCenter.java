@@ -1,26 +1,50 @@
 package erp.observer.p2;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/**
- * 告警中心
- */
+/** 告警中心：维护待处理告警，并按模拟时间推进升级。 */
 public class AlertCenter {
     private final AlertDispatcher dispatcher;
     private final List<StockAlert> pending = new ArrayList<StockAlert>();
+    private final List<String> lastTriggeredChannels = new ArrayList<String>();
 
     public AlertCenter(AlertDispatcher dispatcher) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (dispatcher == null) {
+            throw new IllegalArgumentException("dispatcher 不能为空");
+        }
+        this.dispatcher = dispatcher;
     }
 
     public void raise(StockAlert alert) {
-        // TODO: 低于安全库存才加入待处理
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (alert == null) {
+            throw new IllegalArgumentException("alert 不能为空");
+        }
+        if (alert.isBelowSafety()) {
+            pending.add(alert);
+            System.out.println("[告警中心] 新增待处理告警: " + alert.getItem()
+                    + "@" + alert.getWarehouse());
+        }
     }
 
     public void escalate(long nowMillis) {
-        // TODO: 遍历待处理告警与观察者，满足 delay 且未通知且 supports 则触发
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        lastTriggeredChannels.clear();
+        List<StockAlert> snapshot = new ArrayList<StockAlert>(pending);
+        for (StockAlert alert : snapshot) {
+            List<String> channels = dispatcher.dispatch(alert, nowMillis);
+            for (String channel : channels) {
+                lastTriggeredChannels.add(alert.getItem() + "@"
+                        + alert.getWarehouse() + ":" + channel);
+            }
+        }
+    }
+
+    public int pendingCount() {
+        return pending.size();
+    }
+
+    public List<String> getLastTriggeredChannels() {
+        return Collections.unmodifiableList(new ArrayList<String>(lastTriggeredChannels));
     }
 }

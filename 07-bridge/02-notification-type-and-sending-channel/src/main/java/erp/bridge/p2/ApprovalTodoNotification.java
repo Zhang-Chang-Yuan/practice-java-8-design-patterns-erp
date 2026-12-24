@@ -1,27 +1,26 @@
 package erp.bridge.p2;
 
-/**
- * 审批待办通知
- */
+/** 审批待办通知。 */
 public class ApprovalTodoNotification extends Notification {
+    private final String approver;
+
     public ApprovalTodoNotification(String bizNo, String approver) {
         super(bizNo);
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (approver == null || approver.trim().isEmpty()) {
+            throw new IllegalArgumentException("approver 不能为空");
+        }
+        this.approver = approver.trim();
     }
 
     protected String subject() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "审批待办";
     }
 
     protected String body() {
-        // TODO: 含单号与审批人
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "单据 " + getBizNo() + " 等待审批人 " + approver + " 处理";
     }
 
     public int priority() {
-        // TODO: 返回 1（最高）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return 1;
     }
 }

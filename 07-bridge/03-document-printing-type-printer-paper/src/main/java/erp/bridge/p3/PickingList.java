@@ -1,18 +1,18 @@
 package erp.bridge.p3;
 
-import java.util.*;
-
-/**
- * 拣货单（A4 三联）
- */
+/** 拣货单（A4 三联）。 */
 public class PickingList extends Document {
     public String paperType() {
-        // TODO: 返回 PaperType.A4_MULTI
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return PaperType.A4_MULTI;
+    }
+
+    public String documentName() {
+        return "拣货单";
     }
 
     public String buildContent() {
-        // TODO: 写死 3 行拣货明细
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "SO20261221001 | M001 x10 | 库位 A-01\n"
+                + "SO20261221001 | M002 x5  | 库位 B-02\n"
+                + "SO20261221002 | M003 x2  | 库位 C-03";
     }
 }

@@ -2,31 +2,33 @@ package erp.interpreter.p1;
 
 import java.math.BigDecimal;
 
-/**
- * 规则（表达式 + 动作）
- */
+/** 规则：表达式 + 优惠金额。 */
 public class Rule {
     private final String name;
     private final Expression expression;
     private final BigDecimal discount;
 
     public Rule(String name, Expression expression, BigDecimal discount) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("name 不能为空");
+        }
+        if (expression == null) {
+            throw new IllegalArgumentException("expression 不能为空");
+        }
+        if (discount == null || discount.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("discount 不能为空且不能为负数");
+        }
+        this.name = name.trim();
+        this.expression = expression;
+        this.discount = discount;
     }
 
-    public String getName() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getName() { return name; }
+    public Expression getExpression() { return expression; }
+    public BigDecimal getDiscount() { return discount; }
 
-    public Expression getExpression() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getDiscount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    @Override
+    public String toString() {
+        return name + ": " + expression + " => 减 " + discount.toPlainString();
     }
 }

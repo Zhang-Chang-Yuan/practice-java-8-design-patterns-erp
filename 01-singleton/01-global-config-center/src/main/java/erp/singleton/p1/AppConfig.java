@@ -4,21 +4,35 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Properties;
 
 /**
- * 全局唯一的配置访问点
+ * 全局唯一的配置访问点。
+ *
+ * <p>单例实现选择双重检查锁定（DCL）。实例字段使用 volatile，保证构造完成后的
+ * 安全发布；getInstance() 只在首次创建时进入同步块，get() 完全无锁。</p>
  */
 public final class AppConfig {
-    private static volatile AppConfig instance;
-    private volatile Map<String, String> props = Collections.emptyMap();
-    private final Path configPath = Paths.get("data/config.properties");
+    private static final Path CONFIG_PATH = Paths.get("data/config.properties");
 
+    private static volatile AppConfig instance;
+
+    /** 不可变配置快照；reload 时整体替换引用，读线程不会看到半成品。 */
+    private volatile Map<String, String> props = Collections.emptyMap();
+
+    /** 只用于把并发 reload 串行化，不影响 get()。 */
     private final Object reloadLock = new Object();
 
     private AppConfig() {
-        // TODO: 加载配置文件；构造器里判断 instance 是否已存在，存在就抛 IllegalStateException（防反射破坏单例）
+        // 反射防护：已有实例时禁止再构造。getInstance 中先 new 再赋值给 instance，
+        // 因此正常首次创建时这里看到的 instance 为 null。
         if (instance != null) {
             throw new IllegalStateException("AppConfig 已初始化，禁止通过反射创建新实例");
         }
@@ -26,7 +40,6 @@ public final class AppConfig {
     }
 
     public static AppConfig getInstance() {
-        // TODO: 懒加载 + 双重检查锁定，保证只创建一次
         AppConfig local = instance;
         if (local == null) {
             synchronized (AppConfig.class) {
@@ -34,93 +47,104 @@ public final class AppConfig {
                 if (local == null) {
                     local = new AppConfig();
                     instance = local;
+                    System.out.println("[AppConfig] 首次初始化完成，已加载 " + local.props.size() + " 项配置");
                 }
             }
         }
         return local;
     }
 
+    /**
+     * 读取配置；key 不存在返回 null。key 为 null 属于非法调用，抛 IllegalArgumentException。
+     */
     public String get(String key) {
-        // TODO: 取不到返回 null 或抛异常，二选一并在注释里说明
-        keyIsNull(key);
+        requireKey(key);
         return props.get(key);
     }
 
+    /**
+     * 读取配置；key 不存在返回 def。key 不存在与值为空字符串严格区分。
+     */
     public String get(String key, String def) {
-        // TODO: 缺失返回默认值
-        keyIsNull(key);
-        return props.getOrDefault(key, def);
+        requireKey(key);
+        Map<String, String> snapshot = props;
+        String value = snapshot.get(key);
+        return value == null ? def : value;
     }
 
+    /**
+     * 读取整数配置；key 不存在返回 def，值存在但不是合法整数时抛 IllegalArgumentException。
+     */
     public int getInt(String key, int def) {
-        // TODO: 解析失败要有明确异常信息（带上 key 和原始值）
-        keyIsNull(key);
-
-        String value = props.get(key);
-        if (null == value) {
+        requireKey(key);
+        String raw = props.get(key);
+        if (raw == null) {
             return def;
         }
-
-        int number;
         try {
-            number = Integer.parseInt(value.trim());
-        } catch (Exception e) {
+            return Integer.parseInt(raw.trim());
+        } catch (NumberFormatException e) {
             throw new IllegalArgumentException(
-                    "配置项 [" + key + "] 的值 [" + value + "] 不是合法整数", e);
+                    "配置项 [" + key + "] 的值 [" + raw + "] 不是合法整数", e);
         }
-        return number;
     }
 
+    /**
+     * 读取布尔配置；支持 true/false/1/0/yes/no（忽略大小写和首尾空白）。
+     * key 不存在返回 def，存在但值非法时抛 IllegalArgumentException。
+     */
     public boolean getBoolean(String key, boolean def) {
-        // TODO: 支持 true/false/1/0/yes/no
-        keyIsNull(key);
-
-        String value = props.get(key);
-        if (null == value) {
+        requireKey(key);
+        String raw = props.get(key);
+        if (raw == null) {
             return def;
         }
-
-        String normalized = value.trim().toLowerCase(Locale.ROOT);
-        return switch (normalized) {
-            case "true", "1", "yes" -> true;
-            case "false", "0", "no" -> false;
-            default -> throw new IllegalArgumentException(
-                    "配置项 [" + key + "] 的值 [" + value + "] 不是合法布尔值（支持 true/false/1/0/yes/no）");
-        };
+        String normalized = raw.trim().toLowerCase(Locale.ROOT);
+        if ("true".equals(normalized) || "1".equals(normalized) || "yes".equals(normalized)) {
+            return true;
+        }
+        if ("false".equals(normalized) || "0".equals(normalized) || "no".equals(normalized)) {
+            return false;
+        }
+        throw new IllegalArgumentException(
+                "配置项 [" + key + "] 的值 [" + raw + "] 不是合法布尔值（支持 true/false/1/0/yes/no）");
     }
 
+    /**
+     * 返回当前配置的只读视图。
+     */
+    public Map<String, String> getAll() {
+        return props;
+    }
+
+    /**
+     * 重新加载配置文件。先完整构建新 Map，再一次性替换 volatile 引用；
+     * 如果读取失败，旧配置保持不变。
+     */
     public void reload() {
-        // TODO: 重新加载配置文件，注意并发安全
         synchronized (reloadLock) {
             this.props = loadProperties();
         }
     }
 
-    private static void keyIsNull(String key) {
-        if (null == key) {
-            throw new IllegalArgumentException("key 不能为空");
+    private static void requireKey(String key) {
+        if (key == null) {
+            throw new IllegalArgumentException("配置 key 不能为空");
         }
     }
 
     private Map<String, String> loadProperties() {
-        // 1. 新建 Properties（绝不碰当前实例的 props）
         Properties properties = new Properties();
-
-        // 2. try-with-resources 打开 Reader，UTF-8 解码，自动关闭句柄
-        try (BufferedReader reader = Files.newBufferedReader(configPath, StandardCharsets.UTF_8)) {
+        try (BufferedReader reader = Files.newBufferedReader(CONFIG_PATH, StandardCharsets.UTF_8)) {
             properties.load(reader);
         } catch (IOException e) {
-            // 5. IO 异常统一包装，异常信息带上 configPath，方便定位
-            throw new UncheckedIOException("加载配置文件失败: " + configPath, e);
+            throw new UncheckedIOException("加载配置文件失败: " + CONFIG_PATH, e);
         }
 
-        // 3. 转成 Map<String, String>，遍历 stringPropertyNames() 放入 HashMap
-        Map<String, String> map = new HashMap<>();
+        Map<String, String> map = new HashMap<String, String>();
         for (String name : properties.stringPropertyNames()) {
             map.put(name, properties.getProperty(name));
         }
-
-        // 4. 返回不可变 Map
         return Collections.unmodifiableMap(map);
     }
 }

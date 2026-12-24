@@ -1,12 +1,8 @@
 package erp.visitor.p3;
 
-/**
- * 单据元素
- */
+/** 单据元素：只暴露数据和双分派入口，业务逻辑全部在访问者。 */
 public interface DocumentPart {
-    /** TODO: 接受访问者 */
     void accept(DocumentVisitor v);
 
-    /** TODO: 元素标题 */
     String title();
 }

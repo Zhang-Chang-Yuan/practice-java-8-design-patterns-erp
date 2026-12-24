@@ -2,9 +2,7 @@ package erp.template.p2;
 
 import java.math.BigDecimal;
 
-/**
- * 单据
- */
+/** 审核单据。 */
 public class Document {
     private final String docNo;
     private final String type;
@@ -12,27 +10,31 @@ public class Document {
     private final int qty;
 
     public Document(String docNo, String type, BigDecimal amount, int qty) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (docNo == null || docNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("docNo 不能为空");
+        }
+        if (type == null || type.trim().isEmpty()) {
+            throw new IllegalArgumentException("type 不能为空");
+        }
+        if (amount == null || amount.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("amount 不能为空且不能为负");
+        }
+        if (qty < 0) {
+            throw new IllegalArgumentException("qty 不能为负");
+        }
+        this.docNo = docNo.trim();
+        this.type = type.trim();
+        this.amount = amount;
+        this.qty = qty;
     }
 
-    public String getDocNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getDocNo() { return docNo; }
+    public String getType() { return type; }
+    public BigDecimal getAmount() { return amount; }
+    public int getQty() { return qty; }
 
-    public String getType() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getAmount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public int getQty() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    @Override
+    public String toString() {
+        return docNo + "[" + type + ", amount=" + amount.toPlainString() + ", qty=" + qty + "]";
     }
 }

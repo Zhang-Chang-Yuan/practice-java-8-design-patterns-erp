@@ -1,16 +1,23 @@
 package erp.observer.p1;
 
-/**
- * 仓库通知（备货）
- */
+/** 仓库通知（仅在 PAID 时生成备货单）。 */
 public class WarehouseNotifier implements OrderObserver {
+    private int preparationCount;
+
     public void onStatusChanged(OrderEvent e) {
-        // TODO: 仅在 PAID 时生成备货单
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (!"PAID".equals(e.getToStatus())) {
+            return;
+        }
+        preparationCount++;
+        System.out.println("[WAREHOUSE] 仓库：订单 " + e.getOrderNo()
+                + " 已支付，生成备货单");
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "仓库备货";
+    }
+
+    public int getPreparationCount() {
+        return preparationCount;
     }
 }

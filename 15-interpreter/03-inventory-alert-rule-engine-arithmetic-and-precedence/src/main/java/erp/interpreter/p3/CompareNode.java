@@ -1,32 +1,59 @@
 package erp.interpreter.p3;
 
 import java.math.BigDecimal;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
-/**
- * 比较运算（返回布尔）
- */
+/** 比较运算，返回布尔值。 */
 public class CompareNode implements Node {
+    private static final Set<String> OPS = new HashSet<String>(
+            Arrays.asList("=", "==", "!=", ">", ">=", "<", "<="));
+
     private final String op;
     private final Node left;
     private final Node right;
 
     public CompareNode(String op, Node left, Node right) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (op == null || !OPS.contains(op.trim())) {
+            throw new IllegalArgumentException("不支持的比较运算符: " + op);
+        }
+        if (left == null || right == null) {
+            throw new IllegalArgumentException("CompareNode 左右操作数不能为空");
+        }
+        this.op = "==".equals(op.trim()) ? "=" : op.trim();
+        this.left = left;
+        this.right = right;
     }
 
     public BigDecimal number(Context ctx) {
-        // TODO: 不支持，抛 UnsupportedOperationException
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw new UnsupportedOperationException("比较节点不支持数值求值: " + this);
     }
 
     public boolean bool(Context ctx) {
-        // TODO: 用 compareTo
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (ctx == null) {
+            throw new IllegalArgumentException("Context 不能为空");
+        }
+        int cmp = left.number(ctx).compareTo(right.number(ctx));
+        if ("=".equals(op)) {
+            return cmp == 0;
+        }
+        if ("!=".equals(op)) {
+            return cmp != 0;
+        }
+        if (">".equals(op)) {
+            return cmp > 0;
+        }
+        if (">=".equals(op)) {
+            return cmp >= 0;
+        }
+        if ("<".equals(op)) {
+            return cmp < 0;
+        }
+        return cmp <= 0;
     }
 
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "(" + left + " " + op + " " + right + ")";
     }
 }

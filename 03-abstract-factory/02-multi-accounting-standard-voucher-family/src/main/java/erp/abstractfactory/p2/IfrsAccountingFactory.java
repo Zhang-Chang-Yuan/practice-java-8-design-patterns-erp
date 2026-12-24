@@ -1,26 +1,22 @@
 package erp.abstractfactory.p2;
 
-/**
- * IFRS 工厂
- */
+/** IFRS 工厂：凭证、科目表、报表均属于 IFRS 族。 */
 public class IfrsAccountingFactory implements AccountingFactory {
+    private final AccountChart chart = new IfrsAccountChart();
+
     public Voucher createVoucher(String voucherNo) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new IfrsVoucher(voucherNo, chart);
     }
 
     public AccountChart createChart() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return chart;
     }
 
     public BalanceReport createReport() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new IfrsBalanceReport(chart);
     }
 
     public String standard() {
-        // TODO: 返回 IFRS
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "IFRS";
     }
 }

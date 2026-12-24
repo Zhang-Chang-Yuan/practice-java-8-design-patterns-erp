@@ -1,31 +1,38 @@
 package erp.decorator.p1;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/**
- * 计价上下文
- */
+/** 计价上下文。装饰器只允许读取，不允许修改。 */
 public class OrderContext {
     private final List<OrderLine> lines = new ArrayList<OrderLine>();
     private String memberLevel = "V0";
 
     public void addLine(OrderLine line) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (line == null) {
+            throw new IllegalArgumentException("line 不能为空");
+        }
+        lines.add(line);
     }
 
     public List<OrderLine> getLines() {
-        // TODO: 只读视图
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return Collections.unmodifiableList(lines);
     }
 
     public String getMemberLevel() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return memberLevel;
     }
 
     public void setMemberLevel(String level) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (level == null || level.trim().isEmpty()) {
+            throw new IllegalArgumentException("memberLevel 不能为空");
+        }
+        this.memberLevel = level.trim();
+    }
+
+    @Override
+    public String toString() {
+        return "OrderContext{memberLevel='" + memberLevel + "', lines=" + lines + "}";
     }
 }

@@ -2,9 +2,7 @@ package erp.chain.p2;
 
 import java.math.BigDecimal;
 
-/**
- * 待校验订单
- */
+/** 待校验订单。 */
 public class OrderContext {
     private String customer;
     private String item;
@@ -14,38 +12,32 @@ public class OrderContext {
     private BigDecimal creditUsed;
     private BigDecimal creditLimit;
 
-    public String getCustomer() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public OrderContext() {
     }
 
-    public String getItem() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public OrderContext(String customer, String item, String warehouse, int qty,
+                        BigDecimal amount, BigDecimal creditUsed, BigDecimal creditLimit) {
+        this.customer = customer;
+        this.item = item;
+        this.warehouse = warehouse;
+        this.qty = qty;
+        this.amount = amount;
+        this.creditUsed = creditUsed;
+        this.creditLimit = creditLimit;
     }
 
-    public String getWarehouse() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public int getQty() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getAmount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getCreditUsed() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getCreditLimit() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getCustomer() { return customer; }
+    public void setCustomer(String customer) { this.customer = customer; }
+    public String getItem() { return item; }
+    public void setItem(String item) { this.item = item; }
+    public String getWarehouse() { return warehouse; }
+    public void setWarehouse(String warehouse) { this.warehouse = warehouse; }
+    public int getQty() { return qty; }
+    public void setQty(int qty) { this.qty = qty; }
+    public BigDecimal getAmount() { return amount; }
+    public void setAmount(BigDecimal amount) { this.amount = amount; }
+    public BigDecimal getCreditUsed() { return creditUsed; }
+    public void setCreditUsed(BigDecimal creditUsed) { this.creditUsed = creditUsed; }
+    public BigDecimal getCreditLimit() { return creditLimit; }
+    public void setCreditLimit(BigDecimal creditLimit) { this.creditLimit = creditLimit; }
 }

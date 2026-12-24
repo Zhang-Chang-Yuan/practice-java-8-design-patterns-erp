@@ -1,15 +1,11 @@
 package erp.command.p3;
 
-/**
- * 可补偿命令
- */
+/** 可补偿命令：Saga 的正向动作与业务冲销。 */
 public interface CompensableCommand {
-    /** TODO: 命令标识（写日志用） */
     String id();
 
-    /** TODO: 正向执行 */
     void execute();
 
-    /** TODO: 补偿（业务冲销，必须幂等） */
+    /** 补偿是业务冲销，必须幂等：重复调用不能重复冲销。 */
     void compensate();
 }

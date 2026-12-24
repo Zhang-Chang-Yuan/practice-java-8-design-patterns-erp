@@ -1,24 +1,24 @@
 package erp.bridge.p1;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * 销售月报
- */
+/** 销售月报。 */
 public class SalesMonthlyReport extends Report {
     public SalesMonthlyReport(ReportRenderer renderer) {
         super(renderer);
-        // TODO: 交给父类构造
-        throw new UnsupportedOperationException("TODO: 尚未实现");
     }
 
     protected String title() {
-        // TODO: 返回 销售月报
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "销售月报";
     }
 
     protected List<String[]> loadData() {
-        // TODO: 写死 3 行数据，列：月份/客户/金额
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        List<String[]> rows = new ArrayList<String[]>();
+        rows.add(new String[]{"月份", "客户", "金额"});
+        rows.add(new String[]{"2026-10", "华东机械", "120000.00"});
+        rows.add(new String[]{"2026-11", "华南电子", "135000.00"});
+        rows.add(new String[]{"2026-12", "西部重工", "88000.00"});
+        return rows;
     }
 }

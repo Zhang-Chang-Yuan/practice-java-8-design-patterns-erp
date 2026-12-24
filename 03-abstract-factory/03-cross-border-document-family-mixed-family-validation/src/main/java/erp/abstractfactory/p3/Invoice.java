@@ -1,12 +1,8 @@
 package erp.abstractfactory.p3;
 
-/**
- * 商业发票
- */
+/** 商业发票产品。 */
 public interface Invoice {
-    /** TODO: 国家标识 */
     String country();
 
-    /** TODO: 渲染 */
     String render(OrderInfo o);
 }

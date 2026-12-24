@@ -1,51 +1,74 @@
 package erp.template.p3;
 
-import java.util.*;
-import java.time.*;
-import java.io.*;
+import java.time.YearMonth;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/**
- * 对账报告
- */
+/** 对账报告。 */
 public class ReconciliationReport {
     private final String supplier;
     private final YearMonth period;
     private final List<String> diffs = new ArrayList<String>();
     private boolean fileGenerated;
     private boolean notified;
+    private String error;
 
     public ReconciliationReport(String supplier, YearMonth period) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (supplier == null || supplier.trim().isEmpty()) {
+            throw new IllegalArgumentException("supplier 不能为空");
+        }
+        if (period == null) {
+            throw new IllegalArgumentException("period 不能为空");
+        }
+        this.supplier = supplier.trim();
+        this.period = period;
     }
 
     public void addDiff(String diff) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (diff == null || diff.trim().isEmpty()) {
+            throw new IllegalArgumentException("diff 不能为空");
+        }
+        diffs.add(diff);
     }
 
     public int diffCount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return diffs.size();
     }
 
     public List<String> getDiffs() {
-        // TODO: 只读视图
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return Collections.unmodifiableList(new ArrayList<String>(diffs));
+    }
+
+    public void sortDiffs() {
+        Collections.sort(diffs);
     }
 
     public void markFileGenerated() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        fileGenerated = true;
     }
 
     public void markNotified() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        notified = true;
     }
 
+    public void setError(String error) {
+        this.error = error;
+    }
+
+    public String getError() {
+        return error;
+    }
+
+    public boolean isFileGenerated() { return fileGenerated; }
+    public boolean isNotified() { return notified; }
+    public String getSupplier() { return supplier; }
+    public YearMonth getPeriod() { return period; }
+
+    @Override
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "ReconciliationReport{supplier='" + supplier + "', period=" + period
+                + ", diffCount=" + diffs.size() + ", fileGenerated=" + fileGenerated
+                + ", notified=" + notified + ", error='" + error + "', diffs=" + diffs + "}";
     }
 }

@@ -1,38 +1,37 @@
 package erp.state.p1;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
-/**
- * 已付款
- */
+/** 已付款：可发货或取消（取消需退款）。 */
 public class PaidState implements OrderState {
+    private static final Set<String> ALLOWED = Collections.unmodifiableSet(
+            new LinkedHashSet<String>(Arrays.asList("ship", "cancel")));
+
     public void pay(Order order) {
-        // TODO: 抛异常（重复付款）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("pay", order);
     }
 
     public void ship(Order order) {
-        // TODO: 切到 SHIPPED
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        order.setState(new ShippedState());
     }
 
     public void cancel(Order order) {
-        // TODO: 切到 CANCELLED（需要退款，打印提示）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        System.out.println("[退款提示] 订单 " + order.getOrderNo() + " 已付款，取消需退款");
+        order.setState(new CancelledState());
     }
 
     public void complete(Order order) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("complete", order);
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "已付款";
     }
 
     public Set<String> allowedActions() {
-        // TODO: ship/cancel
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return ALLOWED;
     }
 }

@@ -1,31 +1,30 @@
 package erp.observer.p2;
 
-/**
- * 电话（优先级 3，15 分钟）
- */
+/** 电话（优先级 3，15 分钟；缺口超过 50% 才打）。 */
 public class CallObserver implements StockObserver {
     public int priority() {
-        // TODO: 3
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return 3;
     }
 
     public long delayMillis() {
-        // TODO: 15 分钟
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return 15L * 60L * 1000L;
     }
 
     public boolean supports(StockAlert a) {
-        // TODO: 缺口超过 50% 才打
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return a != null && a.isBelowSafety()
+                && (long) a.getGap() * 100L > (long) a.getSafetyStock() * 50L;
     }
 
     public String channel() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "CALL";
     }
 
     public void onLowStock(StockAlert a) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (a == null) {
+            throw new IllegalArgumentException("alert 不能为空");
+        }
+        System.out.println("[CALL] 电话告警: 物料=" + a.getItem()
+                + ", 仓库=" + a.getWarehouse() + ", 缺口=" + a.getGap());
+        a.markNotified(channel());
     }
 }

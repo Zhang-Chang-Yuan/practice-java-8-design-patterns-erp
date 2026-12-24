@@ -1,34 +1,53 @@
 package erp.iterator.p3;
 
-import java.util.*;
-import java.util.function.*;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
+import java.util.function.Predicate;
 
-/**
- * 过滤迭代器（装饰器）
- */
-public class FilterIterator implements Iterator<Order> {
-    private final Iterator<Order> delegate;
-    private final Predicate<Order> predicate;
-    private Order nextItem;
+/** 过滤迭代器（装饰器）：hasNext 预读满足条件的元素，重复调用无副作用。 */
+public class FilterIterator<T> implements Iterator<T> {
+    private final Iterator<T> delegate;
+    private final Predicate<T> predicate;
+    private T nextItem;
     private boolean ready;
 
-    public FilterIterator(Iterator<Order> delegate, Predicate<Order> predicate) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public FilterIterator(Iterator<T> delegate, Predicate<T> predicate) {
+        if (delegate == null) {
+            throw new IllegalArgumentException("delegate 不能为空");
+        }
+        if (predicate == null) {
+            throw new IllegalArgumentException("predicate 不能为空");
+        }
+        this.delegate = delegate;
+        this.predicate = predicate;
     }
 
     public boolean hasNext() {
-        // TODO: 预读下一个满足条件的元素
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (ready) {
+            return true;
+        }
+        while (delegate.hasNext()) {
+            T candidate = delegate.next();
+            if (predicate.test(candidate)) {
+                nextItem = candidate;
+                ready = true;
+                return true;
+            }
+        }
+        return false;
     }
 
-    public Order next() {
-        // TODO: 没有则抛 NoSuchElementException
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public T next() {
+        if (!hasNext()) {
+            throw new NoSuchElementException("没有满足过滤条件的元素");
+        }
+        T result = nextItem;
+        nextItem = null;
+        ready = false;
+        return result;
     }
 
     public void remove() {
-        // TODO: 抛 UnsupportedOperationException
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw new UnsupportedOperationException("FilterIterator 不支持 remove");
     }
 }

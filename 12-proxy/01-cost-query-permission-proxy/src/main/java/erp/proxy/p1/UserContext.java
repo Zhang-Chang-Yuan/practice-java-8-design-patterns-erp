@@ -1,37 +1,47 @@
 package erp.proxy.p1;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Locale;
+import java.util.Set;
 
-/**
- * 当前用户
- */
+/** 当前用户上下文。 */
 public class UserContext {
     private final String userId;
     private final Set<String> roles = new HashSet<String>();
     private boolean marginApproved;
 
     public UserContext(String userId, String... roles) {
-        // TODO: 初始化角色集合
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (userId == null || userId.trim().isEmpty()) {
+            throw new IllegalArgumentException("userId 不能为空");
+        }
+        this.userId = userId.trim();
+        if (roles != null) {
+            for (String role : roles) {
+                if (role != null && !role.trim().isEmpty()) {
+                    this.roles.add(role.trim().toUpperCase(Locale.ROOT));
+                }
+            }
+        }
     }
 
     public boolean hasRole(String role) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return role != null && roles.contains(role.trim().toUpperCase(Locale.ROOT));
     }
 
     public boolean isMarginApproved() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return marginApproved;
     }
 
     public void setMarginApproved(boolean approved) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        this.marginApproved = approved;
     }
 
     public String getUserId() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return userId;
+    }
+
+    public Set<String> getRoles() {
+        return Collections.unmodifiableSet(roles);
     }
 }

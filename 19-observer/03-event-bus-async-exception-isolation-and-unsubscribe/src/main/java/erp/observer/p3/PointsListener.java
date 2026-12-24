@@ -1,18 +1,26 @@
 package erp.observer.p3;
 
-import java.util.*;
-
-/**
- * 积分监听器
- */
+/** 积分监听器：1 元加 1 积分。 */
 public class PointsListener implements EventListener {
+    private int totalPoints;
+    private int callCount;
+
     public void onEvent(Object event) {
-        // TODO: 按金额 1 元 1 分加积分并打印
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        callCount++;
+        if (!(event instanceof OrderPaidEvent)) {
+            return;
+        }
+        OrderPaidEvent paid = (OrderPaidEvent) event;
+        int points = paid.getAmount().intValue();
+        totalPoints += points;
+        System.out.println("[Points] 订单 " + paid.getOrderNo() + " 增加积分 " + points
+                + "，累计=" + totalPoints);
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "PointsListener";
     }
+
+    public int getTotalPoints() { return totalPoints; }
+    public int getCallCount() { return callCount; }
 }

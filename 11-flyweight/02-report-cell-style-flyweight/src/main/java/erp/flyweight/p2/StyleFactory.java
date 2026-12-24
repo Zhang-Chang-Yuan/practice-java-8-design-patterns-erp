@@ -1,26 +1,29 @@
 package erp.flyweight.p2;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.Map;
 
-/**
- * 样式工厂
- */
+/** 样式享元工厂：用 CellStyle 的值相等性作缓存 key。 */
 public class StyleFactory {
     private final Map<CellStyle, CellStyle> pool = new HashMap<CellStyle, CellStyle>();
     private int missCount;
 
-    public CellStyle get(String font, String border, String bgColor, String align) {
-        // TODO: 用 map.get(new CellStyle(...)) 探测，没有才 put
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public synchronized CellStyle get(String font, String border, String bgColor, String align) {
+        CellStyle candidate = new CellStyle(font, border, bgColor, align);
+        CellStyle existing = pool.get(candidate);
+        if (existing != null) {
+            return existing;
+        }
+        pool.put(candidate, candidate);
+        missCount++;
+        return candidate;
     }
 
-    public int poolSize() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public synchronized int poolSize() {
+        return pool.size();
     }
 
-    public int missCount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public synchronized int missCount() {
+        return missCount;
     }
 }

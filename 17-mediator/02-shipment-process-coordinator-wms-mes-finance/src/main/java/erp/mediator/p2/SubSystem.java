@@ -1,27 +1,33 @@
 package erp.mediator.p2;
 
-/**
- * 子系统基类（只认识中介者）
- */
+/** 子系统基类：只认识中介者，不引用其它子系统。 */
 public abstract class SubSystem {
     protected final ShipmentMediator mediator;
     protected final String name;
+    protected String lastError = "";
 
     protected SubSystem(ShipmentMediator mediator, String name) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (mediator == null) {
+            throw new IllegalArgumentException("mediator 不能为空");
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("name 不能为空");
+        }
+        this.mediator = mediator;
+        this.name = name.trim();
     }
 
     public String getName() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return name;
     }
 
-    /** TODO: 处理出库单，成功返回 true */
+    public String getLastError() {
+        return lastError;
+    }
+
     public abstract boolean handle(ShipmentOrder order);
 
     public void rollback(ShipmentOrder order) {
-        // TODO: 默认打印回滚（子类按需覆盖）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        System.out.println("[" + name + "] 默认回滚: " + order.getOrderNo());
     }
 }

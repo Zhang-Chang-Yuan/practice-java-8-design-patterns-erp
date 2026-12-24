@@ -1,35 +1,43 @@
 package erp.memento.p1;
 
-/**
- * 单据（Originator）
- */
+/** 单据编辑器（Originator）。 */
 public class Document {
     private StringBuilder content = new StringBuilder();
     private int cursor;
     private String selection = "";
 
     public void type(String text) {
-        // TODO: 追加到光标处并移动光标
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (text == null) {
+            throw new IllegalArgumentException("text 不能为空");
+        }
+        int insertAt = Math.max(0, Math.min(cursor, content.length()));
+        content.insert(insertAt, text);
+        cursor = insertAt + text.length();
+        selection = "";
     }
 
     public EditorMemento save() {
-        // TODO: 返回当前状态快照
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new EditorMemento(content.toString(), cursor, selection, System.currentTimeMillis());
     }
 
     public void restore(EditorMemento m) {
-        // TODO: 恢复三个字段
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (m == null) {
+            throw new IllegalArgumentException("memento 不能为空");
+        }
+        this.content = new StringBuilder(m.getContent());
+        this.cursor = m.getCursor();
+        this.selection = m.getSelection();
     }
 
     public String getContent() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return content.toString();
     }
 
     public int getCursor() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return cursor;
+    }
+
+    public String getSelection() {
+        return selection;
     }
 }

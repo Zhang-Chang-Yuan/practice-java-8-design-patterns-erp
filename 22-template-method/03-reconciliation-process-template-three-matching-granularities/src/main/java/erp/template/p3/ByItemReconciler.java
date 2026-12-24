@@ -1,18 +1,15 @@
 package erp.template.p3;
 
-import java.io.*;
-
-/**
- * 按物料对账
- */
+/** 按物料分组比对金额；该供应商不生成差异单文件（只发邮件）。 */
 public class ByItemReconciler extends AbstractReconciler {
     protected void match(ReconciliationReport report) {
-        // TODO: 按物料汇总数量比对
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        compareGrouped(report,
+                sumBy(purchaseRows(), "item"),
+                sumBy(invoiceRows(), "item"),
+                "ITEM");
     }
 
     protected boolean generateDiffFile() {
-        // TODO: 返回 false（该供应商只要邮件）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return false;
     }
 }

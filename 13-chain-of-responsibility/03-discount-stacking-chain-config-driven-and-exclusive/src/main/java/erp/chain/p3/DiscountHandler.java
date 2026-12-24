@@ -1,24 +1,29 @@
 package erp.chain.p3;
 
-/**
- * 折扣处理器
- */
+/** 折扣处理器抽象：未终止时处理当前规则并转发给 next。 */
 public abstract class DiscountHandler {
     protected DiscountHandler next;
 
+    /** 返回 next，方便写成 h1.setNext(h2).setNext(h3)。 */
     public DiscountHandler setNext(DiscountHandler next) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        this.next = next;
+        return next;
     }
 
     public void handle(DiscountContext ctx) {
-        // TODO: 未终止则处理并转发
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (ctx == null) {
+            throw new IllegalArgumentException("DiscountContext 不能为空");
+        }
+        if (ctx.isStopped()) {
+            return;
+        }
+        doHandle(ctx);
+        if (!ctx.isStopped() && next != null) {
+            next.handle(ctx);
+        }
     }
 
-    /** TODO: 具体折扣逻辑 */
     protected abstract void doHandle(DiscountContext ctx);
 
-    /** TODO: 规则名，与配置文件对应 */
     public abstract String ruleName();
 }

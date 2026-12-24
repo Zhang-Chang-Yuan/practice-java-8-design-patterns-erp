@@ -1,31 +1,43 @@
 package erp.bridge.p1;
 
-import java.util.*;
+import java.util.List;
 
 /**
- * 报表抽象（持有 renderer）
+ * 报表抽象（抽象化角色），组合输出格式实现化接口。
+ * 两个维度独立变化：报表子类决定“写什么”，Renderer 决定“怎么输出”。
  */
 public abstract class Report {
     private ReportRenderer renderer;
 
     public Report(ReportRenderer renderer) {
-        // TODO: 注入渲染器
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (renderer == null) {
+            throw new IllegalArgumentException("ReportRenderer 不能为空");
+        }
+        this.renderer = renderer;
     }
 
     public void setRenderer(ReportRenderer renderer) {
-        // TODO: 运行期切换
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (renderer == null) {
+            throw new IllegalArgumentException("ReportRenderer 不能为空");
+        }
+        this.renderer = renderer;
     }
 
-    public String output() {
-        // TODO: 取 title() 与 loadData()，交给 renderer.render，不要在这里判断格式
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    /** 固定输出流程；不出现任何具体渲染器分支。 */
+    public final String output() {
+        String title = title();
+        List<String[]> rows = loadData();
+        if (title == null || rows == null) {
+            throw new IllegalStateException("报表 title/loadData 不能返回 null");
+        }
+        return renderer.render(title, rows);
     }
 
-    /** TODO: 报表标题 */
+    public String currentFormat() {
+        return renderer.format();
+    }
+
     protected abstract String title();
 
-    /** TODO: 报表数据（列名 + 行） */
     protected abstract List<String[]> loadData();
 }

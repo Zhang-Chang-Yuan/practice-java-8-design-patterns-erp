@@ -2,41 +2,47 @@ package erp.prototype.p3;
 
 import java.math.BigDecimal;
 
-/**
- * 促销规则（可克隆）
- */
+/** 促销规则（可克隆）。字段均为不可变类型，浅拷贝即可得到独立副本。 */
 public class PromotionRule implements Cloneable {
-    private String type;
-    private BigDecimal threshold;
+    private final String type;
+    private final BigDecimal threshold;
     private BigDecimal amount;
 
     public PromotionRule(String type, BigDecimal threshold, BigDecimal amount) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (type == null || type.trim().isEmpty()) {
+            throw new IllegalArgumentException("type 不能为空");
+        }
+        if (threshold == null || amount == null) {
+            throw new IllegalArgumentException("threshold/amount 不能为空");
+        }
+        this.type = type.trim();
+        this.threshold = threshold;
+        this.amount = amount;
     }
 
+    @Override
     public PromotionRule clone() {
-        // TODO: 独立副本
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        try {
+            return (PromotionRule) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new IllegalStateException("PromotionRule 不支持克隆", e);
+        }
     }
 
     public void setAmount(BigDecimal amount) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (amount == null) {
+            throw new IllegalArgumentException("amount 不能为空");
+        }
+        this.amount = amount;
     }
 
-    public BigDecimal getAmount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public BigDecimal getAmount() { return amount; }
+    public String getType() { return type; }
+    public BigDecimal getThreshold() { return threshold; }
 
-    public String getType() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
+    @Override
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return type + "{threshold=" + threshold.toPlainString()
+                + ", amount=" + amount.toPlainString() + "}";
     }
 }

@@ -1,26 +1,20 @@
 package erp.abstractfactory.p1;
 
-/**
- * Excel 套件工厂
- */
+/** Excel 套件工厂：三件产品全部来自 Excel 族。 */
 public class ExcelSuiteFactory implements ReportSuiteFactory {
     public Table createTable() {
-        // TODO: 返回 ExcelTable
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new ExcelTable();
     }
 
     public Chart createChart() {
-        // TODO: 返回 ExcelChart
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new ExcelChart();
     }
 
     public Style createStyle() {
-        // TODO: 返回你写的 ExcelStyle
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return new ExcelStyle();
     }
 
     public String suiteName() {
-        // TODO: 返回 EXCEL
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "EXCEL";
     }
 }

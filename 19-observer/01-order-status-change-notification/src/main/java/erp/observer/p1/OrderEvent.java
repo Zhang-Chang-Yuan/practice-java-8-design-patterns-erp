@@ -2,9 +2,7 @@ package erp.observer.p1;
 
 import java.math.BigDecimal;
 
-/**
- * 订单事件
- */
+/** 订单状态变更事件。 */
 public class OrderEvent {
     private final String orderNo;
     private final String fromStatus;
@@ -12,27 +10,23 @@ public class OrderEvent {
     private final BigDecimal amount;
 
     public OrderEvent(String orderNo, String fromStatus, String toStatus, BigDecimal amount) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (orderNo == null || orderNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("orderNo 不能为空");
+        }
+        if (fromStatus == null || toStatus == null) {
+            throw new IllegalArgumentException("fromStatus/toStatus 不能为空");
+        }
+        if (amount == null) {
+            throw new IllegalArgumentException("amount 不能为空");
+        }
+        this.orderNo = orderNo.trim();
+        this.fromStatus = fromStatus;
+        this.toStatus = toStatus;
+        this.amount = amount;
     }
 
-    public String getOrderNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public String getFromStatus() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public String getToStatus() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getAmount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getOrderNo() { return orderNo; }
+    public String getFromStatus() { return fromStatus; }
+    public String getToStatus() { return toStatus; }
+    public BigDecimal getAmount() { return amount; }
 }

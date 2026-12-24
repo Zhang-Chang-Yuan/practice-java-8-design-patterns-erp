@@ -1,10 +1,11 @@
 package erp.proxy.p3;
 
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
-/**
- * 缓存代理
- */
+/** 缓存代理：缓存 rows(offset,limit) 并返回深拷贝；exportAll 不缓存。 */
 public class CachingReportProxy implements BigReport {
     private final BigReport target;
     private final Map<String, List<String[]>> cache = new HashMap<String, List<String[]>>();
@@ -12,27 +13,45 @@ public class CachingReportProxy implements BigReport {
     private int miss;
 
     public CachingReportProxy(BigReport target) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (target == null) {
+            throw new IllegalArgumentException("target 不能为空");
+        }
+        this.target = target;
     }
 
-    public List<String[]> rows(int offset, int limit) {
-        // TODO: key 用 offset+/':/'+limit，命中返回副本
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public synchronized List<String[]> rows(int offset, int limit) {
+        if (offset < 0 || limit < 0) {
+            throw new IllegalArgumentException("offset/limit 不能为负数");
+        }
+        String key = offset + ":" + limit;
+        List<String[]> cached = cache.get(key);
+        if (cached != null) {
+            hit++;
+            return DbBigReport.deepCopy(cached);
+        }
+        miss++;
+        List<String[]> loaded = target.rows(offset, limit);
+        if (loaded == null) {
+            throw new IllegalStateException("target.rows 返回了 null");
+        }
+        List<String[]> stored = DbBigReport.deepCopy(loaded);
+        cache.put(key, stored);
+        return DbBigReport.deepCopy(stored);
     }
 
     public int totalRows() {
-        // TODO: 直接转发
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return target.totalRows();
     }
 
+    /** 大对象只导出一次，不缓存，避免 300MB 字节数组常驻内存。 */
     public byte[] exportAll() {
-        // TODO: 不缓存，直接转发
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return target.exportAll();
     }
 
-    public String stats() {
-        // TODO: 返回命中率
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    public synchronized String stats() {
+        int total = hit + miss;
+        double rate = total == 0 ? 0.0 : (double) hit / (double) total;
+        return "hit=" + hit + ", miss=" + miss + ", hitRate="
+                + String.format(Locale.ROOT, "%.2f", rate);
     }
 }

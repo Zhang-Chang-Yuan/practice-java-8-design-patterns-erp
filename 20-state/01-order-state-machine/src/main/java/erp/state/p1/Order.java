@@ -1,49 +1,49 @@
 package erp.state.p1;
 
-/**
- * 订单（Context）
- */
+/** 订单（Context）：只委托状态，不含状态判断 if。 */
 public class Order {
     private final String orderNo;
     private OrderState state;
 
     public Order(String orderNo) {
-        // TODO: 初始状态 PendingPaymentState
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (orderNo == null || orderNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("orderNo 不能为空");
+        }
+        this.orderNo = orderNo.trim();
+        this.state = new PendingPaymentState();
+        System.out.println("订单 " + this.orderNo + " 初始状态: " + state.name());
     }
 
     public void pay() {
-        // TODO: 委托给 state
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        state.pay(this);
     }
 
     public void ship() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        state.ship(this);
     }
 
     public void cancel() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        state.cancel(this);
     }
 
     public void complete() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        state.complete(this);
     }
 
     public void setState(OrderState state) {
-        // TODO: 打印 旧 -> 新
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (state == null) {
+            throw new IllegalArgumentException("state 不能为空");
+        }
+        String oldName = this.state == null ? "无" : this.state.name();
+        this.state = state;
+        System.out.println("[" + orderNo + "] 状态变更: " + oldName + " -> " + state.name());
     }
 
     public OrderState getState() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return state;
     }
 
     public String getOrderNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return orderNo;
     }
 }

@@ -1,26 +1,25 @@
 package erp.interpreter.p2;
 
-import java.util.*;
+import java.util.Map;
 
-/**
- * 与
- */
+/** 与条件。 */
 public class AndCondition implements Condition {
     private final Condition left;
     private final Condition right;
 
     public AndCondition(Condition left, Condition right) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (left == null || right == null) {
+            throw new IllegalArgumentException("AndCondition 左右条件不能为空");
+        }
+        this.left = left;
+        this.right = right;
     }
 
     public boolean test(Map<String, Object> row) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return left.test(row) && right.test(row);
     }
 
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "(" + left + " AND " + right + ")";
     }
 }

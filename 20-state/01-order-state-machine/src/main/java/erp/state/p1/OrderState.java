@@ -1,26 +1,25 @@
 package erp.state.p1;
 
-import java.util.*;
+import java.util.Set;
 
-/**
- * 订单状态
- */
+/** 订单状态。 */
 public interface OrderState {
-    /** TODO: 付款 */
     void pay(Order order);
 
-    /** TODO: 发货 */
     void ship(Order order);
 
-    /** TODO: 取消 */
     void cancel(Order order);
 
-    /** TODO: 完成 */
     void complete(Order order);
 
-    /** TODO: 状态名 */
     String name();
 
-    /** TODO: 允许的动作 */
     Set<String> allowedActions();
+
+    /** 统一构造非法操作异常，消息必须含当前状态、操作、允许动作。 */
+    default IllegalStateException illegal(String action, Order order) {
+        return new IllegalStateException("当前状态 " + name() + " 不允许操作 " + action
+                + "，允许的操作: " + allowedActions()
+                + "，订单=" + (order == null ? "null" : order.getOrderNo()));
+    }
 }

@@ -1,12 +1,8 @@
 package erp.visitor.p2;
 
-/**
- * BOM 元素
- */
+/** BOM 元素：稳定结构，只暴露数据与双分派入口。 */
 public interface BomElement {
-    /** TODO: 接受访问者 */
     void accept(BomVisitor v);
 
-    /** TODO: 物料编码 */
     String code();
 }

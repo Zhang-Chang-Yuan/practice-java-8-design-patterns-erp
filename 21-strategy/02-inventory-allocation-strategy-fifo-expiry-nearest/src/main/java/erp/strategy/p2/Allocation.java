@@ -1,29 +1,26 @@
 package erp.strategy.p2;
 
-/**
- * 分配结果
- */
+/** 单个批次的分配结果。 */
 public class Allocation {
     private final String batchNo;
     private final int qty;
 
     public Allocation(String batchNo, int qty) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (batchNo == null || batchNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("batchNo 不能为空");
+        }
+        if (qty <= 0) {
+            throw new IllegalArgumentException("分配数量必须大于 0");
+        }
+        this.batchNo = batchNo.trim();
+        this.qty = qty;
     }
 
-    public String getBatchNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getBatchNo() { return batchNo; }
+    public int getQty() { return qty; }
 
-    public int getQty() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
+    @Override
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return batchNo + ":" + qty;
     }
 }

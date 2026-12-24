@@ -2,31 +2,30 @@ package erp.command.p2;
 
 import java.math.BigDecimal;
 
-/**
- * 凭证
- */
+/** 凭证（不可变）。 */
 public class Voucher {
     private final String voucherNo;
     private final String summary;
     private final BigDecimal amount;
 
     public Voucher(String voucherNo, String summary, BigDecimal amount) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (voucherNo == null || voucherNo.trim().isEmpty()) {
+            throw new IllegalArgumentException("voucherNo 不能为空");
+        }
+        if (amount == null) {
+            throw new IllegalArgumentException("amount 不能为空");
+        }
+        this.voucherNo = voucherNo.trim();
+        this.summary = summary == null ? "" : summary.trim();
+        this.amount = amount;
     }
 
-    public String getVoucherNo() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
+    public String getVoucherNo() { return voucherNo; }
+    public String getSummary() { return summary; }
+    public BigDecimal getAmount() { return amount; }
 
-    public String getSummary() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
-    }
-
-    public BigDecimal getAmount() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+    @Override
+    public String toString() {
+        return voucherNo + "(" + summary + ", " + amount.toPlainString() + ")";
     }
 }

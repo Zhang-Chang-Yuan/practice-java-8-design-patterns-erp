@@ -1,17 +1,30 @@
 package erp.bridge.p3;
 
-/**
- * 单据抽象（持有纸张类型）
- */
+/** 单据抽象（抽象化角色）。 */
 public abstract class Document {
-    /** TODO: 该单据需要的纸张 */
     public abstract String paperType();
 
-    /** TODO: 生成打印内容 */
     public abstract String buildContent();
 
+    /** 单据业务名称，用于打印输出与错误信息。 */
+    public abstract String documentName();
+
+    /**
+     * 先校验打印机是否支持该纸张，再输出单据名 + 内容。
+     * 不支持的组合在抽象层显式拒绝，消息包含单据名与打印机名。
+     */
     public void printTo(Printer printer) {
-        // TODO: 先校验 support，不支持抛 UnsupportedOperationException；支持则打印单据名 + 内容
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (printer == null) {
+            throw new IllegalArgumentException("Printer 不能为空");
+        }
+        String paper = paperType();
+        if (!PaperType.isValid(paper)) {
+            throw new IllegalStateException("单据 [" + documentName() + "] 使用了未知纸张: " + paper);
+        }
+        if (!printer.support(paper)) {
+            throw new UnsupportedOperationException("单据 [" + documentName()
+                    + "] 不支持打印机 [" + printer.name() + "]，纸张=" + paper);
+        }
+        printer.print(documentName() + " [" + paper + "]\n" + buildContent());
     }
 }

@@ -1,43 +1,46 @@
 package erp.state.p2;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
-/**
- * 已驳回
- */
+/** 已驳回：可编辑后重新提交。 */
 public class RejectedState implements PrApplyState {
+    private static final Set<String> EDITABLE = Collections.unmodifiableSet(
+            new LinkedHashSet<String>(Arrays.asList("item", "amount", "reason")));
+
     public void submit(PurchaseApply apply) {
-        // TODO: 允许重新提交 -> SUBMITTED
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        // 重新提交时清空上次驳回原因（历史轨迹仍保留）
+        apply.setField("reason", "");
+        apply.setState(new SubmittedState(), apply.getOperator());
     }
 
     public void approve(PurchaseApply apply) {
-        // TODO: 抛异常（需先提交）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("approve", apply);
     }
 
     public void reject(PurchaseApply apply, String reason) {
-        // TODO: 抛异常
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("reject", apply);
     }
 
     public void close(PurchaseApply apply) {
-        // TODO: 切到 CLOSED
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        apply.setState(new ClosedState(), apply.getOperator());
     }
 
     public void edit(PurchaseApply apply, String field, String value) {
-        // TODO: 允许编辑
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (field == null || !EDITABLE.contains(field)) {
+            throw new IllegalStateException("当前状态 " + name() + " 不可编辑字段 "
+                    + field + "，可编辑字段: " + EDITABLE);
+        }
+        apply.setField(field, value);
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "已驳回";
     }
 
     public Set<String> editableFields() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return EDITABLE;
     }
 }

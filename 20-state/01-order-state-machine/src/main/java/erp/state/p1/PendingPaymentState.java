@@ -1,38 +1,36 @@
 package erp.state.p1;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
-/**
- * 待付款
- */
+/** 待付款：可付款或取消。 */
 public class PendingPaymentState implements OrderState {
+    private static final Set<String> ALLOWED = Collections.unmodifiableSet(
+            new LinkedHashSet<String>(Arrays.asList("pay", "cancel")));
+
     public void pay(Order order) {
-        // TODO: 切到 PAID
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        order.setState(new PaidState());
     }
 
     public void ship(Order order) {
-        // TODO: 抛 IllegalStateException
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("ship", order);
     }
 
     public void cancel(Order order) {
-        // TODO: 切到 CANCELLED（无需退款）
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        order.setState(new CancelledState());
     }
 
     public void complete(Order order) {
-        // TODO: 抛 IllegalStateException
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        throw illegal("complete", order);
     }
 
     public String name() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return "待付款";
     }
 
     public Set<String> allowedActions() {
-        // TODO: pay/cancel
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return ALLOWED;
     }
 }

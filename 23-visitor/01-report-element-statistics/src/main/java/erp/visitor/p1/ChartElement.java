@@ -1,36 +1,38 @@
 package erp.visitor.p1;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/**
- * 图表
- */
+/** 图表元素。 */
 public class ChartElement implements ReportElement {
     private final String name;
     private final List<String> series = new ArrayList<String>();
 
     public ChartElement(String name) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("name 不能为空");
+        }
+        this.name = name.trim();
     }
 
     public void accept(ElementVisitor v) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        v.visit(this);
     }
 
     public ChartElement addSeries(String s) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (s == null || s.trim().isEmpty()) {
+            throw new IllegalArgumentException("series 不能为空");
+        }
+        series.add(s.trim());
+        return this;
     }
 
     public List<String> getSeries() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return Collections.unmodifiableList(new ArrayList<String>(series));
     }
 
     public String getName() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return name;
     }
 }

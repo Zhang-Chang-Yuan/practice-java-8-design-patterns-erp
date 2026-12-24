@@ -1,13 +1,13 @@
 package erp.chain.p2;
 
-import java.util.*;
+import java.util.List;
 
-/**
- * 数量校验
- */
+/** 数量 1~9999 校验。 */
 public class QtyLimitValidator extends AbstractValidator {
     protected void doValidate(OrderContext ctx, List<String> errors) {
-        // TODO: 1~9999 之外加错误，消息带实际值
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        int qty = ctx.getQty();
+        if (qty < 1 || qty > 9999) {
+            errors.add("qty 必须在 1~9999 之间，实际=" + qty);
+        }
     }
 }

@@ -2,24 +2,25 @@ package erp.interpreter.p3;
 
 import java.math.BigDecimal;
 
-/**
- * 数字字面量
- */
+/** 数字字面量。 */
 public class NumberNode implements Node {
     private final BigDecimal value;
 
     public NumberNode(BigDecimal value) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (value == null) {
+            throw new IllegalArgumentException("value 不能为空");
+        }
+        this.value = value;
     }
 
     public BigDecimal number(Context ctx) {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        return value;
     }
 
     public String toString() {
-        // TODO: 补全实现，参考 README 第 2 节需求
-        throw new UnsupportedOperationException("TODO: 尚未实现");
+        if (value.compareTo(BigDecimal.ZERO) == 0) {
+            return "0";
+        }
+        return value.stripTrailingZeros().toPlainString();
     }
 }
